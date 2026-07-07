@@ -173,6 +173,7 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameWorld.h" />
+    <ClInclude Include="HealthArmorComponent.h" />
     <ClInclude Include="InputComponent.h" />
     <ClInclude Include="IObservable.h" />
     <ClInclude Include="Logger.h" />
@@ -205,6 +206,7 @@
     <ClCompile Include="FollowComponent.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameWorld.cpp" />
+    <ClCompile Include="HealthArmorComponent.cpp" />
     <ClCompile Include="InputComponent.cpp" />
     <ClCompile Include="Matrix2D.cpp" />
     <ClCompile Include="MovementComponent.cpp" />

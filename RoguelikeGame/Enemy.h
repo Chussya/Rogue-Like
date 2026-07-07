@@ -13,7 +13,7 @@ namespace RoguelikeGame
 	class Enemy
 	{
 	private:
-		CustomEngine::GameObject* gameObject;
+		CustomEngine::GameObject* ptrGameObject;
 
 	public:
 		Enemy(const CustomEngine::Vector2Df& position);

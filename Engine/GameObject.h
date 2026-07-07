@@ -50,6 +50,20 @@ namespace CustomEngine
 			return component;
 		}
 
+		template <typename C, typename... Args> C* addComponent(Args &&...args)
+		{
+			if constexpr (!std::is_base_of<Component, C>::value)
+			{
+				std::cout << "C must be derived from Component." << std::endl;
+				return nullptr;
+			}
+
+			C* newComponent = new C(this, std::forward<Args>(args)...);
+			components.push_back(newComponent);
+
+			return newComponent;
+		}
+
 		void removeComponent(Component* component)
 		{
 			components.erase(std::remove_if(components.begin(), components.end(),
