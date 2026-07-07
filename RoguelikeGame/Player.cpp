@@ -4,6 +4,7 @@
 #include <ResourceSystem.h>
 #include <MovementComponent.h>
 #include <HealthArmorComponent.h>
+#include <AttackComponent.h>
 #include <SpriteColliderComponent.h>
 #include <SpriteDirectionComponent.h>
 
@@ -37,6 +38,8 @@ namespace RoguelikeGame
 		auto collider = ptrGameObject->addComponent<CustomEngine::SpriteColliderComponent>();
 
 		auto healthComponent = ptrGameObject->addComponent<CustomEngine::HealthArmorComponent>(100.f, 0.f);
+
+		auto attackComponent = ptrGameObject->addComponent<CustomEngine::AttackComponent>(10.f);
 	}
 
 	CustomEngine::GameObject* Player::getGameObject()
