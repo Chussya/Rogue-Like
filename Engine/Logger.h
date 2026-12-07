@@ -101,9 +101,9 @@ namespace CustomEngine
             }
         }
 
-        void INF(const std::string& message) { log(LogLevel::INF, message); }
+        void info(const std::string& message) { log(LogLevel::INF, message); }
         void warn(const std::string& message) { log(LogLevel::WARN, message); }
-        void ERR(const std::string& message) { log(LogLevel::ERR, message); }
+        void error(const std::string& message) { log(LogLevel::ERR, message); }
     };
 
     class LoggerRegistry
@@ -142,7 +142,7 @@ namespace CustomEngine
         }
     };
 
-#define LOG_INFO(message) LoggerRegistry::getInstance().getLogger("global")->INF(message)
+#define LOG_INFO(message) LoggerRegistry::getInstance().getLogger("global")->info(message)
 #define LOG_WARNING(message) LoggerRegistry::getInstance().getLogger("global")->warn(message)
-#define LOG_ERROR(message) LoggerRegistry::getInstance().getLogger("global")->ERR(message)
+#define LOG_ERROR(message) LoggerRegistry::getInstance().getLogger("global")->error(message)
 }

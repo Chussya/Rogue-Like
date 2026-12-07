@@ -16,6 +16,7 @@ namespace CustomEngine
 
 		static Engine* getInstance();
 
+		void initLogger();
 		void run();
 	};
 }
