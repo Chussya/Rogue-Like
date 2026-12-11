@@ -1,5 +1,6 @@
 #include "pch.h"
 
+#include "Logger.h"
 #include "MovementComponent.h"
 
 namespace CustomEngine

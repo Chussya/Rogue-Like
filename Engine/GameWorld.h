@@ -39,5 +39,7 @@ namespace CustomEngine
 		void print() const;
 
 		GameObject* getPlayer();
+
+		const std::vector<GameObject*>& getGameObjects() const { return gameObjects; }
 	};
 }

@@ -10,7 +10,7 @@ namespace RoguelikeGame
 	class CustomMusic
 	{
 	private:
-		CustomEngine::GameObject* gameObject;
+		CustomEngine::GameObject* ptrGameObject;
 
 	public:
 		CustomMusic(const std::string& musicName);

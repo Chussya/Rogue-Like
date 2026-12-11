@@ -1,5 +1,6 @@
 #include "pch.h"
 
+#include "Logger.h"
 #include "InputComponent.h"
 
 namespace CustomEngine
@@ -24,18 +25,28 @@ namespace CustomEngine
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
 		{
 			verticalAxis += 1.f;
+			LOG_INFO("Move forward");
 		}
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
 		{
 			verticalAxis -= 1.f;
+			LOG_INFO("Move backward");
 		}
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
 		{
 			horizontalAxis += 1.f;
+			LOG_INFO("Move right");
 		}
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
 		{
 			horizontalAxis -= 1.f;
+			LOG_INFO("Move left");
+		}
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
+		{
+
+
+			LOG_INFO("Attack");
 		}
 	}
 

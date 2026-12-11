@@ -1,9 +1,30 @@
 #include "pch.h"
 
+#include <chrono>
+#include <ctime>
+#include <iomanip>
+#include <sstream>
+
 #include "Util.h"
 
 namespace CustomEngine
 {
+	std::string Util::UTime::getCurrentDateAsString()
+	{
+		// Get the current system time
+		std::tm local_time{};
+		auto now = std::chrono::system_clock::now();
+		const std::time_t time = std::chrono::system_clock::to_time_t(now);
+
+		// Convert to local time structure
+		localtime_s(&local_time, &time);
+
+		// Stream format to string
+		std::stringstream ss;
+		ss << std::put_time(&local_time, "%d-%m-%Y_%H-%M");
+		return ss.str();
+	}
+
 	std::string Util::UString::stringFormat(std::string s1, std::string s2, const char sym, const size_t length)
 	{
 		s1.resize(length - s2.length(), sym);

@@ -1,0 +1,151 @@
+#include "pch.h"
+#include "MeleeAttackComponent.h"
+
+#include <cmath>
+#include <SFML/Window/Keyboard.hpp>
+
+#include "GameWorld.h"
+#include "InputComponent.h"
+#include "ResourceSystem.h"
+#include "SpriteRendererComponent.h"
+#include "HealthArmorComponent.h"
+
+namespace CustomEngine
+{
+    MeleeAttackComponent::MeleeAttackComponent(GameObject* gameObject, EMode mode, AttackComponent* attackComponent,
+        const std::string& hitSoundName, float hitSoundVolume)
+        : Component(gameObject), mode(mode), attack(attackComponent)
+    {
+        if (!hitSoundName.empty())
+        {
+            const auto* soundBuffer = ResourceSystem::getInstance()->getSound(hitSoundName);
+            if (soundBuffer != nullptr)
+            {
+                hitSound.setBuffer(*soundBuffer);
+                hitSound.setVolume(hitSoundVolume);
+                hasHitSound = true;
+            }
+        }
+    }
+
+    void MeleeAttackComponent::update(float deltaTime)
+    {
+        if (mode == EMode::PlayerInput)
+        {
+            auto input = ptrGameObject->getComponent<InputComponent>();
+            if (input == nullptr || attack == nullptr) return;
+
+            const float x = input->getHorizontalAxis();
+            const float y = input->getVerticalAxis();
+            if (x != 0.f || y != 0.f)
+            {
+                if (std::abs(x) >= std::abs(y)) facing = { x > 0.f ? 1.f : -1.f, 0.f };
+                else facing = { 0.f, y > 0.f ? 1.f : -1.f };
+            }
+
+            const bool spaceDown = sf::Keyboard::isKeyPressed(sf::Keyboard::Space);
+            if (spaceDown && !spaceWasDown) attackInFront();
+            spaceWasDown = spaceDown;
+            return;
+        }
+
+        if (!overlapsPlayer())
+        {
+            attackTimer = 0.5f;
+            return;
+        }
+
+        if (attackTimer > 0.f)
+        {
+            attackTimer -= deltaTime;
+            if (attackTimer > 0.f) return;
+        }
+
+        auto player = GameWorld::getInstance()->getPlayer();
+        if (player != nullptr && attack != nullptr)
+        {
+            attack->attack(player);
+            attackTimer = enemyAttackInterval;
+        }
+    }
+
+    bool MeleeAttackComponent::overlapsPlayer() const
+    {
+        auto player = GameWorld::getInstance()->getPlayer();
+
+        if (player == nullptr) return false;
+
+        auto ownRenderer = ptrGameObject->getComponent<SpriteRendererComponent>();
+        auto playerRenderer = player->getComponent<SpriteRendererComponent>();
+
+        if (ownRenderer == nullptr || playerRenderer == nullptr) return false;
+
+        sf::FloatRect enemyBounds = ownRenderer->getSprite()->getGlobalBounds();
+        sf::FloatRect playerBounds = playerRenderer->getSprite()->getGlobalBounds();
+
+        constexpr float contactTolerance = 2.f;
+
+        enemyBounds.left -= contactTolerance;
+        enemyBounds.top -= contactTolerance;
+        enemyBounds.width += 2.f * contactTolerance;
+        enemyBounds.height += 2.f * contactTolerance;
+
+        return enemyBounds.intersects(playerBounds);
+    }
+
+    void MeleeAttackComponent::attackInFront()
+    {
+        auto ownRenderer = ptrGameObject->getComponent<SpriteRendererComponent>();
+        if (ownRenderer == nullptr || attack == nullptr) return;
+
+        const sf::FloatRect playerBounds = ownRenderer->getSprite()->getGlobalBounds();
+        const sf::FloatRect attackBounds
+        {
+            playerBounds.left + (facing.x > 0.f ? playerBounds.width : facing.x < 0.f ? -playerBounds.width : 0.f),
+            playerBounds.top + (facing.y > 0.f ? playerBounds.height : facing.y < 0.f ? -playerBounds.height : 0.f),
+            playerBounds.width, playerBounds.height
+        };
+
+        GameObject* target = nullptr;
+
+        float nearestDistanceSquared = 4.f * playerBounds.width * playerBounds.width;
+        const float centerX = playerBounds.left + playerBounds.width / 2.f;
+        const float centerY = playerBounds.top + playerBounds.height / 2.f;
+        auto player = GameWorld::getInstance()->getPlayer();
+
+        for (auto candidate : GameWorld::getInstance()->getGameObjects())
+        {
+            if (candidate == nullptr || candidate == ptrGameObject || candidate == player) continue;
+
+            auto renderer = candidate->getComponent<SpriteRendererComponent>();
+            auto health = candidate->getComponent<HealthArmorComponent>();
+
+            if (renderer == nullptr || health == nullptr || health->isDead()) continue;
+
+            const sf::FloatRect targetBounds = renderer->getSprite()->getGlobalBounds();
+
+            if (!attackBounds.intersects(targetBounds)) continue;
+
+            const float dx = targetBounds.left + targetBounds.width / 2.f - centerX;
+            const float dy = targetBounds.top + targetBounds.height / 2.f - centerY;
+            const float distanceSquared = dx * dx + dy * dy;
+
+            if (distanceSquared < nearestDistanceSquared)
+            {
+                nearestDistanceSquared = distanceSquared;
+                target = candidate;
+            }
+        }
+
+        if (target != nullptr)
+        {
+            attack->attack(target);
+
+            if (hasHitSound)
+            {
+                hitSound.stop();
+                hitSound.play();
+            }
+        }
+    }
+}
