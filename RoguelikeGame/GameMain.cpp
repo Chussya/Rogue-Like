@@ -16,6 +16,7 @@ int main()
 	CustomEngine::ResourceSystem::getInstance()->loadTexture("txtr_floor", "Resources/Image/floor.png");
 	CustomEngine::ResourceSystem::getInstance()->loadTexture("txtr_wall", "Resources/Image/wall.png");
 	CustomEngine::ResourceSystem::getInstance()->loadSound("m_dungeonAmb", "Resources/Audio/Music/dungeon_ambience.ogg");
+	CustomEngine::ResourceSystem::getInstance()->loadSound("s_swordHit", "Resources/Audio/Sound/sword-hit.wav");
 
 	LevelManager::getInstance()->loadLevel();
 

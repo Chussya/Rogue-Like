@@ -7,6 +7,8 @@
 #include "AttackComponent.h"
 #include "SpriteColliderComponent.h"
 #include "SpriteDirectionComponent.h"
+#include <MeleeAttackComponent.h>
+#include <HealthDisplayComponent.h>
 
 namespace RoguelikeGame
 {
@@ -30,12 +32,15 @@ namespace RoguelikeGame
 		auto collider = ptrGameObject->addComponent<CustomEngine::SpriteColliderComponent>();
 
 		auto healthComponent = ptrGameObject->addComponent<CustomEngine::HealthArmorComponent>(10.f, 0.f);
+		ptrGameObject->addComponent<CustomEngine::HealthDisplayComponent>(healthComponent, renderer);
 
 		auto attackComponent = ptrGameObject->addComponent<CustomEngine::AttackComponent>(50.f);
+		ptrGameObject->addComponent<CustomEngine::MeleeAttackComponent>(CustomEngine::MeleeAttackComponent::Mode::EnemyContact, attackComponent);
 	}
 
 	CustomEngine::GameObject* Enemy::getGameObject()
 	{
 		return ptrGameObject;
 	}
+
 }
