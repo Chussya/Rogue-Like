@@ -18,6 +18,7 @@ int main()
 	CustomEngine::ResourceSystem::getInstance()->loadSound("m_dungeonAmb", "Resources/Audio/Music/dungeon_ambience.ogg");
 	CustomEngine::ResourceSystem::getInstance()->loadSound("s_swordHit", "Resources/Audio/Sound/sword-hit.wav");
 	CustomEngine::ResourceSystem::getInstance()->loadSound("s_swordHit_2", "Resources/Audio/Sound/sword-hit_2.wav");
+	CustomEngine::ResourceSystem::getInstance()->loadSound("s_dead", "Resources/Audio/Sound/you_tried.wav");
 
 	LevelManager::getInstance()->loadLevel();
 
