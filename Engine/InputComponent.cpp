@@ -1,54 +1,60 @@
 #include "pch.h"
 
+#include <string>
+
 #include "Logger.h"
 #include "InputComponent.h"
 
 namespace CustomEngine
 {
-	InputComponent::InputComponent(GameObject* ptrGameObject) : Component(ptrGameObject) {}
+    bool InputComponent::updateKeyState(sf::Keyboard::Key key, TrackedKey trackedKey, const char* command)
+    {
+        const auto index = static_cast<std::size_t>(trackedKey);
+        const bool isDown = sf::Keyboard::isKeyPressed(key);
 
-	float InputComponent::getHorizontalAxis() const
-	{
-		return horizontalAxis;
-	}
+        if (isDown != wasKeyDown[index])
+            LOG_INFO(isDown ? command : (std::string("Stop command ") + '<' + command + '>'));
 
-	float InputComponent::getVerticalAxis() const
-	{
-		return verticalAxis;
-	}
+        wasKeyDown[index] = isDown;
+        return isDown;
+    }
 
-	void InputComponent::update(float deltaTime)
-	{
-		verticalAxis = 0.f;
-		horizontalAxis = 0.f;
+    InputComponent::InputComponent(GameObject* ptrGameObject) : Component(ptrGameObject) {}
 
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
-		{
-			verticalAxis += 1.f;
-			LOG_INFO("Move forward");
-		}
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
-		{
-			verticalAxis -= 1.f;
-			LOG_INFO("Move backward");
-		}
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
-		{
-			horizontalAxis += 1.f;
-			LOG_INFO("Move right");
-		}
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
-		{
-			horizontalAxis -= 1.f;
-			LOG_INFO("Move left");
-		}
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
-		{
+    float InputComponent::getHorizontalAxis() const
+    {
+        return horizontalAxis;
+    }
 
+    float InputComponent::getVerticalAxis() const
+    {
+        return verticalAxis;
+    }
 
-			LOG_INFO("Attack");
-		}
-	}
+    bool InputComponent::isAttackPressed() const
+    {
+        return attackPressed;
+    }
 
-	void InputComponent::render(){}
+    void InputComponent::update(float deltaTime)
+    {
+        horizontalAxis = 0.f;
+        verticalAxis = 0.f;
+
+        if (updateKeyState(sf::Keyboard::W, TrackedKey::W, "Move forward"))
+            verticalAxis += 1.f;
+        if (updateKeyState(sf::Keyboard::S, TrackedKey::S, "Move backward"))
+            verticalAxis -= 1.f;
+        if (updateKeyState(sf::Keyboard::D, TrackedKey::D, "Move right"))
+            horizontalAxis += 1.f;
+        if (updateKeyState(sf::Keyboard::A, TrackedKey::A, "Move left"))
+            horizontalAxis -= 1.f;
+
+        const auto spaceIndex = static_cast<std::size_t>(TrackedKey::Space);
+        const bool spaceWasDown = wasKeyDown[spaceIndex];
+        const bool spaceIsDown = updateKeyState(sf::Keyboard::Space, TrackedKey::Space, "Attack");
+        attackPressed = spaceIsDown && !spaceWasDown;
+    }
+
+    void InputComponent::render() {}
 }

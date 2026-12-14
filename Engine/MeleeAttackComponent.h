@@ -21,7 +21,6 @@ namespace CustomEngine
         sf::Sound hitSound;
         bool hasHitSound{ false };
         Vector2Df facing{ 1.f, 0.f };
-        bool spaceWasDown{ false };
         float attackTimer{ 0.5f };
         const float enemyAttackInterval{ 1.f };
 

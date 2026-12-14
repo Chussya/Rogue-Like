@@ -2,7 +2,6 @@
 #include "MeleeAttackComponent.h"
 
 #include <cmath>
-#include <SFML/Window/Keyboard.hpp>
 
 #include "GameWorld.h"
 #include "InputComponent.h"
@@ -43,9 +42,7 @@ namespace CustomEngine
                 else facing = { 0.f, y > 0.f ? 1.f : -1.f };
             }
 
-            const bool spaceDown = sf::Keyboard::isKeyPressed(sf::Keyboard::Space);
-            if (spaceDown && !spaceWasDown) attackInFront();
-            spaceWasDown = spaceDown;
+            if (input->isAttackPressed()) attackInFront();
             return;
         }
 
