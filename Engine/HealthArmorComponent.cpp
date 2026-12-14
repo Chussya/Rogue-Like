@@ -22,14 +22,6 @@ namespace CustomEngine
             damage = 0;
         }
 
-        armor -= 1;
-
-        if (armor < 0)
-        {
-            armor = 0;
-            LOG_INFO("Armor was broken");
-        }
-
         currentHP -= damage;
 
         if (currentHP < 0)
@@ -38,6 +30,17 @@ namespace CustomEngine
         }
 
         LOG_INFO("Hit:" + std::to_string(damage) + " damage,current health:" + std::to_string(currentHP));
+
+        if (armor > 0)
+        {
+            armor -= 1;
+
+            if (armor < 0)
+            {
+                armor = 0;
+                LOG_INFO("Armor was broken");
+            }
+        }
 
         hurtTimer = 0.40f;
 
