@@ -19,10 +19,7 @@ namespace CustomEngine
             return attackPoints;
         }
 
-        void setAttackPoints(float attackPoints)
-        {
-            this->attackPoints = attackPoints;
-        }
+        void setAttackPoints(float attackPoints);
 
         void init(float newFramerate);
 
@@ -43,6 +40,6 @@ namespace CustomEngine
         }
 
         void render() override {}
-        void update(float deltaTime) override;
+        void update(float deltaTime) override {}
     };
 }
