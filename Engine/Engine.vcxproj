@@ -163,7 +163,6 @@
     <ClInclude Include="AttackComponent.h" />
     <ClInclude Include="MeleeAttackComponent.h" />
     <ClInclude Include="HealthDisplayComponent.h" />
-    <ClInclude Include="AudioComponent.h" />
     <ClInclude Include="AudioManager.h" />
     <ClInclude Include="CameraComponent.h" />
     <ClInclude Include="Collidable.h" />
@@ -202,7 +201,6 @@
     <ClCompile Include="MeleeAttackComponent.cpp" />
     <ClCompile Include="HealthDisplayComponent.cpp" />
     <ClCompile Include="AudioComponent.cpp" />
-    <ClCompile Include="AudioManager.cpp" />
     <ClCompile Include="CameraComponent.cpp" />
     <ClCompile Include="ColliderComponent.cpp" />
     <ClCompile Include="Collision.cpp" />

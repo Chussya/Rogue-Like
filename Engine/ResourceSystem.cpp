@@ -1,5 +1,6 @@
 #include "pch.h"
 
+#include "Logger.h"
 #include "ResourceSystem.h"
 
 namespace CustomEngine
@@ -56,6 +57,9 @@ namespace CustomEngine
 		{
 			newTexture->setSmooth(isSmooth);
 			textures.emplace(name, newTexture);
+		} else
+		{
+			LOG_WARNING("Something went wrong while texture was loading.");
 		}
 	}
 
@@ -118,6 +122,9 @@ namespace CustomEngine
 			}
 
 			textureMaps.emplace(name, *textureMapElements);
+		} else
+		{
+			LOG_WARNING("Something went wrong while texture map was loading.");
 		}
 	}
 
@@ -166,6 +173,9 @@ namespace CustomEngine
 		if (newSound->loadFromFile(sourcePath))
 		{
 			sounds.emplace(name, newSound);
+		} else
+		{
+			LOG_WARNING("Something went wrong while sound was loading.");
 		}
 	}
 

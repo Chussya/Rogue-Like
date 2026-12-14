@@ -20,6 +20,9 @@ namespace CustomEngine
 			text.setOutlineColor(sf::Color::Black);
 			text.setOutlineThickness(2.f);
 			text.setScale(1.f, -1.f);
+		} else
+		{
+			LOG_WARNING("Something went wrong while fonts was loading.");
 		}
 	}
 
