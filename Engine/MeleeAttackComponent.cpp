@@ -27,6 +27,13 @@ namespace CustomEngine
         }
     }
 
+    void MeleeAttackComponent::playHitSound()
+    {
+        if (!hasHitSound) return;
+        hitSound.stop();
+        hitSound.play();
+    }
+
     void MeleeAttackComponent::update(float deltaTime)
     {
         if (mode == EMode::PlayerInput)
@@ -46,6 +53,13 @@ namespace CustomEngine
             return;
         }
 
+        auto ownHealth = ptrGameObject->getComponent<HealthArmorComponent>();
+        if (ownHealth != nullptr && ownHealth->isDead())
+        {
+            GameWorld::getInstance()->destroyGameObject(ptrGameObject);
+            return;
+        }
+
         if (!overlapsPlayer())
         {
             attackTimer = 0.5f;
@@ -62,6 +76,7 @@ namespace CustomEngine
         if (player != nullptr && attack != nullptr)
         {
             attack->attack(player);
+            playHitSound();
             attackTimer = enemyAttackInterval;
         }
     }
@@ -138,11 +153,7 @@ namespace CustomEngine
         {
             attack->attack(target);
 
-            if (hasHitSound)
-            {
-                hitSound.stop();
-                hitSound.play();
-            }
+            playHitSound();
         }
     }
 }

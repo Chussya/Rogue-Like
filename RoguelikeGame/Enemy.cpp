@@ -35,7 +35,7 @@ namespace RoguelikeGame
 		ptrGameObject->addComponent<CustomEngine::HealthDisplayComponent>(healthComponent, renderer);
 
 		auto attackComponent = ptrGameObject->addComponent<CustomEngine::AttackComponent>(50.f);
-		ptrGameObject->addComponent<CustomEngine::MeleeAttackComponent>(CustomEngine::MeleeAttackComponent::EMode::EnemyContact, attackComponent);
+		ptrGameObject->addComponent<CustomEngine::MeleeAttackComponent>(CustomEngine::MeleeAttackComponent::EMode::EnemyContact, attackComponent, "s_swordHit_2");
 	}
 
 	CustomEngine::GameObject* Enemy::getGameObject()

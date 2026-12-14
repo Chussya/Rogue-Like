@@ -161,9 +161,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="AttackComponent.h" />
+    <ClInclude Include="AudioComponent.h" />
     <ClInclude Include="MeleeAttackComponent.h" />
     <ClInclude Include="HealthDisplayComponent.h" />
-    <ClInclude Include="AudioManager.h" />
     <ClInclude Include="CameraComponent.h" />
     <ClInclude Include="Collidable.h" />
     <ClInclude Include="ColliderComponent.h" />

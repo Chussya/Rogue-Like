@@ -26,6 +26,7 @@ namespace CustomEngine
 
         bool overlapsPlayer() const;
         void attackInFront();
+        void playHitSound();
 
     public:
         MeleeAttackComponent(GameObject* gameObject, EMode mode, AttackComponent* attackComponent,
