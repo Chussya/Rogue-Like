@@ -22,7 +22,7 @@ namespace CustomEngine
             throw std::invalid_argument("Armor must be a finite non-negative value.");
 
         assert(maxHP >= 0.f && armor >= 0.f);
-        isDeadState = currentHP == 0.f;
+        lifeState = currentHP == 0.f ? LifeState::Dead : LifeState::Alive;
     }
 
     void HealthArmorComponent::doDamage(float damage)
@@ -53,7 +53,7 @@ namespace CustomEngine
 
         hurtTimer = 0.40f;
         if (currentHP <= 0.f)
-            isDeadState = true;
+            lifeState = LifeState::Dead;
     }
 
     void HealthArmorComponent::heal(float amount)

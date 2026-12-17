@@ -3,7 +3,9 @@
 #include <string>
 
 #include "Logger.h"
+#include "GameObject.h"
 #include "InputComponent.h"
+#include "HealthArmorComponent.h"
 
 namespace CustomEngine
 {
@@ -38,6 +40,14 @@ namespace CustomEngine
 
     void InputComponent::update(float deltaTime)
     {
+        auto health = ptrGameObject->getComponent<HealthArmorComponent>();
+        if (health != nullptr && health->getLifeState() == LifeState::Dead)
+        {
+            horizontalAxis = 0.f;
+            verticalAxis = 0.f;
+            attackPressed = false;
+            return;
+        }
         horizontalAxis = 0.f;
         verticalAxis = 0.f;
 

@@ -38,6 +38,9 @@ namespace CustomEngine
     {
         if (mode == EMode::PlayerInput)
         {
+            auto ownHealth = ptrGameObject->getComponent<HealthArmorComponent>();
+            if (ownHealth != nullptr && ownHealth->isDead()) return;
+
             auto input = ptrGameObject->getComponent<InputComponent>();
             if (input == nullptr || attack == nullptr) return;
 
@@ -86,6 +89,9 @@ namespace CustomEngine
         auto player = GameWorld::getInstance()->getPlayer();
 
         if (player == nullptr) return false;
+
+        auto playerHealth = player->getComponent<HealthArmorComponent>();
+        if (playerHealth != nullptr && playerHealth->isDead()) return false;
 
         auto ownRenderer = ptrGameObject->getComponent<SpriteRendererComponent>();
         auto playerRenderer = player->getComponent<SpriteRendererComponent>();

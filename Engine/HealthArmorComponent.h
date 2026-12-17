@@ -5,10 +5,12 @@
 
 namespace CustomEngine
 {
+    enum class LifeState { Alive, Dead };
+
     class HealthArmorComponent : public Component
     {
     private:
-        bool isDeadState{ false };
+        LifeState lifeState{ LifeState::Alive };
 
         float maxHP{};
         float currentHP{};
@@ -34,9 +36,14 @@ namespace CustomEngine
             return armor;
         }
 
+        LifeState getLifeState() const
+        {
+            return lifeState;
+        }
+
         bool isDead() const
         {
-            return isDeadState;
+            return lifeState == LifeState::Dead;
         }
 
         bool isAttacked() const
