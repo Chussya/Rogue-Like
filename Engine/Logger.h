@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iostream>
+#include <memory>
 #include <fstream>
 #include <string>
 #include <vector>
@@ -113,7 +114,24 @@ namespace CustomEngine
         std::shared_ptr<Logger> defaultLogger;
         std::mutex registryMutex;
 
+        LoggerRegistry()
+        {
+            defaultLogger = std::make_shared<Logger>();
+            defaultLogger->addSink(std::make_shared<ConsoleSink>());
+        }
+
     public:
+        void initializeDefaultLogger(const std::string& filename)
+        {
+            auto logger = std::make_shared<Logger>();
+            logger->addSink(std::make_shared<ConsoleSink>());
+            logger->addSink(std::make_shared<FileSink>(filename));
+
+            std::lock_guard<std::mutex> lock(registryMutex);
+            loggers["global"] = logger;
+            defaultLogger = logger;
+        }
+
         static LoggerRegistry& getInstance()
         {
             static LoggerRegistry instance;

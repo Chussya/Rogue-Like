@@ -1,14 +1,18 @@
 ﻿#include <SFML/Graphics.hpp>
 
+#include "Util.h"
 #include "Player.h"
 #include "Engine.h"
-#include "ResourceSystem.h"
+#include "Logger.h"
 #include "LevelManager.h"
+#include "ResourceSystem.h"
 
 using namespace RoguelikeGame;
 
 int main()
 {
+	CustomEngine::LoggerRegistry::getInstance().initializeDefaultLogger("roguelike_log_" + CustomEngine::Util::UTime::getCurrentDateAsString() + ".txt");
+
 	CustomEngine::RenderSystem::getInstance()->setMainWindow(new sf::RenderWindow(sf::VideoMode(1280, 720), "Roguelike"));
 
 	CustomEngine::ResourceSystem::getInstance()->loadTexture("txtr_player", "Resources/Image/upd-player.png");

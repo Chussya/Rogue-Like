@@ -15,8 +15,6 @@ namespace CustomEngine
 		Engine& operator= (const Engine&) = delete;
 
 		static Engine* getInstance();
-
-		void initLogger();
-		void run();
+void run();
 	};
 }

@@ -4,8 +4,6 @@
 
 #include <iostream>
 
-#include "Logger.h"
-#include "Util.h"
 #include "GameWorld.h"
 #include "RenderSystem.h"
 
@@ -17,8 +15,7 @@ namespace CustomEngine
 	{
 		unsigned int seed = (unsigned int)time(nullptr);
 		srand(seed);
-		initLogger();
-	}
+}
 
 	// Public
 
@@ -27,18 +24,6 @@ namespace CustomEngine
 		static Engine instance;
 
 		return &instance;
-	}
-
-	void Engine::initLogger()
-	{
-		auto currentDate = Util::UTime::getCurrentDateAsString();
-
-		auto logger = std::make_shared<Logger>();
-		logger->addSink(std::make_shared<ConsoleSink>());
-		logger->addSink(std::make_shared<FileSink>("roguelike_log_" + currentDate + ".txt"));
-
-		LoggerRegistry::getInstance().registerLogger("global", logger);
-		LoggerRegistry::getInstance().setDefaultLogger(logger);
 	}
 
 	void Engine::run()
