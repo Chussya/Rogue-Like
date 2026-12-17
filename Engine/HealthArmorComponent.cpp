@@ -44,7 +44,7 @@ namespace CustomEngine
         if (armor > 0.f)
         {
             armor -= 1.f;
-            if (armor < 0.f)
+            if (armor <= 0.f)
             {
                 armor = 0.f;
                 LOG_INFO("Armor was broken");
