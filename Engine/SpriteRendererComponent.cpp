@@ -1,5 +1,8 @@
 #include "pch.h"
 
+#include <cassert>
+#include <stdexcept>
+
 #include "SpriteRendererComponent.h"
 
 #include "TransformComponent.h"
@@ -18,10 +21,7 @@ namespace CustomEngine
 
 	SpriteRendererComponent::~SpriteRendererComponent()
 	{
-		if (sprite != nullptr)
-		{
-			delete sprite;
-		}
+		delete sprite;
 	}
 
 	const sf::Sprite* SpriteRendererComponent::getSprite() const
@@ -32,15 +32,28 @@ namespace CustomEngine
 	void SpriteRendererComponent::setTexture(const sf::Texture& texture)
 	{
 		sprite->setTexture(texture);
-
 		auto textureSize = sprite->getTexture()->getSize();
 		sprite->setOrigin({ 0.5f * textureSize.x, 0.5f * textureSize.y });
 	}
 
 	void SpriteRendererComponent::setPixelSize(const int width, const int height)
 	{
-		auto originalSize = sprite->getTexture()->getSize();
-		scale = { (float)width / (float)originalSize.x, -(float)height / (float)originalSize.y };
+		if (sprite == nullptr)
+			throw std::logic_error("SpriteRendererComponent has no sprite instance.");
+
+		const sf::Texture* texture = sprite->getTexture();
+		assert(texture != nullptr && "Assign a texture before setting sprite pixel size.");
+		if (texture == nullptr)
+			throw std::logic_error("Assign a texture before setting sprite pixel size.");
+
+		const auto originalSize = texture->getSize();
+		const bool validDimensions = width > 0 && height > 0 && originalSize.x > 0 && originalSize.y > 0;
+		assert(validDimensions && "Sprite and texture dimensions must be positive.");
+		if (!validDimensions)
+			throw std::invalid_argument("Sprite and texture dimensions must be positive.");
+
+		scale = { static_cast<float>(width) / static_cast<float>(originalSize.x),
+			-static_cast<float>(height) / static_cast<float>(originalSize.y) };
 	}
 
 	void SpriteRendererComponent::flipX(bool flip)
@@ -61,8 +74,7 @@ namespace CustomEngine
 		}
 	}
 
-	void SpriteRendererComponent::update(float deltaTime)
-	{}
+	void SpriteRendererComponent::update(float deltaTime) {}
 
 	void SpriteRendererComponent::render()
 	{

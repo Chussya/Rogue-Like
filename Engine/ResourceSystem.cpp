@@ -1,6 +1,8 @@
 #include "pch.h"
 
+#include "Logger.h"
 #include "ResourceSystem.h"
+#include <stdexcept>
 
 namespace CustomEngine
 {
@@ -56,26 +58,36 @@ namespace CustomEngine
 		{
 			newTexture->setSmooth(isSmooth);
 			textures.emplace(name, newTexture);
+		} else
+		{
+			LOG_WARNING("Something went wrong while texture was loading.");
 		}
 	}
 
 	const sf::Texture* ResourceSystem::getTextureShared(const std::string& name) const
 	{
-		return textures.find(name)->second;
+		auto texture = textures.find(name);
+		if (texture == textures.end())
+		{
+			throw std::out_of_range("Texture resource not found: " + name);
+		}
+		return texture->second;
 	}
 
 	sf::Texture* ResourceSystem::getTextureCopy(const std::string& name) const
 	{
-		return new sf::Texture(*textures.find(name)->second);
+		return new sf::Texture(*getTextureShared(name));
 	}
 
 	void ResourceSystem::deleteSharedTexture(const std::string& name)
 	{
-		auto texturePair = textures.find(name);
-
-		sf::Texture* deletingTexure = texturePair->second;
-		textures.erase(texturePair);
-		delete deletingTexure;
+		auto texture = textures.find(name);
+		if (texture == textures.end())
+		{
+			throw std::out_of_range("Texture resource not found: " + name);
+		}
+		delete texture->second;
+		textures.erase(texture);
 	}
 
 	void ResourceSystem::loadTextureMap(const std::string& name, std::string sourcePath, sf::Vector2u elementPixelSize, int totalElements, bool isSmooth)
@@ -118,40 +130,52 @@ namespace CustomEngine
 			}
 
 			textureMaps.emplace(name, *textureMapElements);
+		} else
+		{
+			LOG_WARNING("Something went wrong while texture map was loading.");
 		}
 	}
 
 	const sf::Texture* ResourceSystem::getTextureMapElementShared(const std::string& name, int elementIndex) const
 	{
 		auto textureMap = textureMaps.find(name);
-		auto textures = textureMap->second;
-		return textures[elementIndex];
+		if (textureMap == textureMaps.end())
+		{
+			throw std::out_of_range("Texture map not found: " + name);
+		}
+		if (elementIndex < 0 || static_cast<std::size_t>(elementIndex) >= textureMap->second.size())
+		{
+			throw std::out_of_range("Texture map element index out of range for: " + name);
+		}
+		return textureMap->second[static_cast<std::size_t>(elementIndex)];
 	}
 
 	sf::Texture* ResourceSystem::getTextureMapElementCopy(const std::string& name, int elementIndex) const
 	{
-		auto textureMap = textureMaps.find(name);
-		auto textures = textureMap->second;
-		return new sf::Texture(*textures[elementIndex]);
+		return new sf::Texture(*getTextureMapElementShared(name, elementIndex));
 	}
 
 	int ResourceSystem::getTextureMapElementsCount(const std::string& name) const
 	{
 		auto textureMap = textureMaps.find(name);
-		auto textures = textureMap->second;
-		return static_cast<int>(textures.size());
+		if (textureMap == textureMaps.end())
+		{
+			throw std::out_of_range("Texture map not found: " + name);
+		}
+		return static_cast<int>(textureMap->second.size());
 	}
 
 	void ResourceSystem::deleteSharedTextureMap(const std::string& name)
 	{
 		auto textureMap = textureMaps.find(name);
-		auto deletingTextures = textureMap->second;
-
-		for (int i = 0; i < deletingTextures.size(); i++)
+		if (textureMap == textureMaps.end())
 		{
-			delete deletingTextures[i];
+			throw std::out_of_range("Texture map not found: " + name);
 		}
-
+		for (auto* texture : textureMap->second)
+		{
+			delete texture;
+		}
 		textureMaps.erase(textureMap);
 	}
 
@@ -166,21 +190,31 @@ namespace CustomEngine
 		if (newSound->loadFromFile(sourcePath))
 		{
 			sounds.emplace(name, newSound);
+		} else
+		{
+			LOG_WARNING("Something went wrong while sound was loading.");
 		}
 	}
 
 	const sf::SoundBuffer* ResourceSystem::getSound(const std::string& name) const
 	{
-		return sounds.find(name)->second;
+		auto sound = sounds.find(name);
+		if (sound == sounds.end())
+		{
+			throw std::out_of_range("Sound resource not found: " + name);
+		}
+		return sound->second;
 	}
 
 	void ResourceSystem::deleteSound(const std::string& name)
 	{
-		auto soundPair = sounds.find(name);
-
-		sf::SoundBuffer* deletingSound = soundPair->second;
-		sounds.erase(soundPair);
-		delete deletingSound;
+		auto sound = sounds.find(name);
+		if (sound == sounds.end())
+		{
+			throw std::out_of_range("Sound resource not found: " + name);
+		}
+		delete sound->second;
+		sounds.erase(sound);
 	}
 
 	void ResourceSystem::clear()

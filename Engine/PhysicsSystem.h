@@ -16,8 +16,8 @@ namespace CustomEngine
 		std::vector<ColliderComponent*> colliders;
 		std::map<ColliderComponent*, ColliderComponent*> triggersEnteredPair;
 
-		PhysicsSystem(){}
-		~PhysicsSystem(){}
+		PhysicsSystem() {}
+		~PhysicsSystem() {}
 
 		PhysicsSystem(PhysicsSystem const&) = delete;
 		PhysicsSystem& operator= (PhysicsSystem const&) = delete;

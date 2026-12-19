@@ -18,7 +18,7 @@ namespace CustomEngine
 			int mask;
 
 		public:
-			BitMask(Enum mask) : mask { static_cast<int>(mask) } {}
+			BitMask(Enum mask) : mask{ static_cast<int>(mask) } {}
 
 			// Turn on mask without other changes
 			void AddMask(Enum flag)

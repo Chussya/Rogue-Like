@@ -29,4 +29,3 @@ namespace CustomEngine
 		void render() override;
 	};
 }
-

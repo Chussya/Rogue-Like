@@ -3,6 +3,7 @@
 #include "GameWorld.h"
 
 #include "Settings.h"
+#include "DeathScreenComponent.h"
 
 namespace CustomEngine
 {
@@ -58,6 +59,13 @@ namespace CustomEngine
 		for (int i = 0; i < gameObjects.size(); i++)
 		{
 			gameObjects[i]->render();
+		}
+
+		if (ptrHero != nullptr)
+		{
+			auto deathScreen = ptrHero->getComponent<DeathScreenComponent>();
+			if (deathScreen != nullptr)
+				deathScreen->renderOverlay();
 		}
 	}
 	void GameWorld::lateUpdate()
