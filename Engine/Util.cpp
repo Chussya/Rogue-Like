@@ -43,7 +43,7 @@ namespace CustomEngine
 
 	bool Util::UString::isNumeric(const std::string& str)
 	{
-		return !str.empty() && std::all_of(str.begin(), str.end(), 
+		return !str.empty() && std::all_of(str.begin(), str.end(),
 			[](unsigned char c)
 			{
 				return std::isdigit(c);

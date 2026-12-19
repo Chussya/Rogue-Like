@@ -74,5 +74,5 @@ namespace CustomEngine
 		}
 	}
 
-	void FollowComponent::render(){}
+	void FollowComponent::render() {}
 }

@@ -9,8 +9,8 @@ namespace CustomEngine
 	private:
 		sf::RenderWindow* window{};
 
-		RenderSystem(){}
-		~RenderSystem(){}
+		RenderSystem() {}
+		~RenderSystem() {}
 
 		RenderSystem(RenderSystem const&) = delete;
 		RenderSystem& operator= (RenderSystem const&) = delete;
@@ -24,4 +24,3 @@ namespace CustomEngine
 		void render(const sf::Drawable& drawable);
 	};
 }
-

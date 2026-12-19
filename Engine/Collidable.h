@@ -37,7 +37,7 @@ namespace CustomEngine
 		virtual void onHit() { collision = ECollisionSide::Empty; };
 
 	public:
-		__declspec(dllexport) Collidable(ECollisionShape shape) : shape{ shape }, collision { ECollisionSide::Empty } {}
+		__declspec(dllexport) Collidable(ECollisionShape shape) : shape{ shape }, collision{ ECollisionSide::Empty } {}
 		__declspec(dllexport) virtual ~Collidable() = default;
 
 		// Setters

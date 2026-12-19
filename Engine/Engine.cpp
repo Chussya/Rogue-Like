@@ -15,7 +15,7 @@ namespace CustomEngine
 	{
 		unsigned int seed = (unsigned int)time(nullptr);
 		srand(seed);
-}
+	}
 
 	// Public
 

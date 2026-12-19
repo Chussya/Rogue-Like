@@ -55,19 +55,19 @@ namespace CustomEngine
 	}
 
 	void GameWorld::render()
-    {
-        for (int i = 0; i < gameObjects.size(); i++)
-        {
-            gameObjects[i]->render();
-        }
+	{
+		for (int i = 0; i < gameObjects.size(); i++)
+		{
+			gameObjects[i]->render();
+		}
 
-        if (ptrHero != nullptr)
-        {
-            auto deathScreen = ptrHero->getComponent<DeathScreenComponent>();
-            if (deathScreen != nullptr)
-                deathScreen->renderOverlay();
-        }
-    }
+		if (ptrHero != nullptr)
+		{
+			auto deathScreen = ptrHero->getComponent<DeathScreenComponent>();
+			if (deathScreen != nullptr)
+				deathScreen->renderOverlay();
+		}
+	}
 	void GameWorld::lateUpdate()
 	{
 		for (int i = static_cast<int>(markedToDestroyGameObjects.size()) - 1; i >= 0; i--)
