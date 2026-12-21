@@ -1,6 +1,8 @@
 #pragma once
 
+#include <cassert>
 #include <iostream>
+#include <type_traits>
 
 #include "TransformComponent.h"
 
@@ -27,18 +29,14 @@ namespace CustomEngine
 		template<typename C>
 		C* addComponent()
 		{
-			if constexpr (!std::is_base_of<Component, C>::value)
-			{
-				std::cout << "Component's type must be derived from Component." << std::endl;
-				return nullptr;
-			}
+			static_assert(std::is_base_of<Component, C>::value, "Component type must derive from Component.");
+
 			if constexpr (std::is_same<C, TransformComponent>::value)
 			{
-				if (getComponent<TransformComponent>() != nullptr)
-				{
-					std::cout << "Can't add Transform because it will break the engine loop." << std::endl;
-					return nullptr;
-				}
+				const bool alreadyHasTransform = getComponent<TransformComponent>() != nullptr;
+				assert(!alreadyHasTransform && "GameObject can only have one TransformComponent.");
+				if (alreadyHasTransform) return nullptr;
+
 			}
 
 			C* component = new C(this);
@@ -46,8 +44,26 @@ namespace CustomEngine
 			components.push_back(component);
 
 			std::cout << "Add new component: " << component << std::endl;
-			
+
 			return component;
+		}
+
+		template <typename C, typename... Args> C* addComponent(Args &&...args)
+		{
+			static_assert(std::is_base_of<Component, C>::value, "Component type must derive from Component.");
+
+
+			if constexpr (std::is_same<C, TransformComponent>::value)
+			{
+				const bool alreadyHasTransform = getComponent<TransformComponent>() != nullptr;
+				assert(!alreadyHasTransform && "GameObject can only have one TransformComponent.");
+				if (alreadyHasTransform) return nullptr;
+			}
+
+			C* newComponent = new C(this, std::forward<Args>(args)...);
+			components.push_back(newComponent);
+
+			return newComponent;
 		}
 
 		void removeComponent(Component* component)

@@ -37,25 +37,25 @@ namespace CustomEngine
 	using Vector2Di = Vector2D<int>;
 
 	template<class T>
-	Vector2D<T> operator+(const Vector2D<T> &v1, const Vector2D<T> &v2)
+	Vector2D<T> operator+(const Vector2D<T>& v1, const Vector2D<T>& v2)
 	{
 		return { v1.x + v2.x, v1.y + v2.y };
 	}
 
 	template<class T>
-	Vector2D<T> operator-(const Vector2D<T> &v1, const Vector2D<T> &v2)
+	Vector2D<T> operator-(const Vector2D<T>& v1, const Vector2D<T>& v2)
 	{
 		return { v1.x - v2.x, v1.y - v2.y };
 	}
 
 	template<class T>
-	Vector2D<T> operator-(const Vector2D<T> &v)
+	Vector2D<T> operator-(const Vector2D<T>& v)
 	{
-		return { -v.x, -v.y};
+		return { -v.x, -v.y };
 	}
 
 	template<class T>
-	Vector2D<T> operator*(const Vector2D<T> &v1, const Vector2D<T> &v2)
+	Vector2D<T> operator*(const Vector2D<T>& v1, const Vector2D<T>& v2)
 	{
 		return { v1.x * v2.x, v1.y * v2.y };
 	}
@@ -73,31 +73,31 @@ namespace CustomEngine
 	}
 
 	template<class T>
-	Vector2D<T> operator/(const Vector2D<T> &v1, const Vector2D<T> &v2)
+	Vector2D<T> operator/(const Vector2D<T>& v1, const Vector2D<T>& v2)
 	{
 		return { v1.x / v2.x, v1.y / v2.y };
 	}
 
 	template<class T>
-	bool operator==(const Vector2D<T> &v1, const Vector2D<T> &v2)
+	bool operator==(const Vector2D<T>& v1, const Vector2D<T>& v2)
 	{
 		return v1.x == v2.x && v1.y == v2.y;
 	}
 
 	template<class T>
-	bool operator!=(const Vector2D<T> &v1, const Vector2D<T> &v2)
+	bool operator!=(const Vector2D<T>& v1, const Vector2D<T>& v2)
 	{
 		return v1.x != v2.x || v1.y != v2.y;
 	}
 
 	template<class T>
-	bool operator>(const Vector2D<T> &v1, const Vector2D<T> &v2)
+	bool operator>(const Vector2D<T>& v1, const Vector2D<T>& v2)
 	{
 		return v1.x > v2.x && v1.y > v2.y;
 	}
 
 	template<class T>
-	bool operator<(const Vector2D<T> &v1, const Vector2D<T> &v2)
+	bool operator<(const Vector2D<T>& v1, const Vector2D<T>& v2)
 	{
 		return v1.x < v2.x && v1.y < v2.y;
 	}

@@ -9,7 +9,7 @@ namespace CustomEngine
 	class Settings
 	{
 	public:
-		const Vector2Df CAMERA_RESOLUTION = {800, 600};
+		const Vector2Df CAMERA_RESOLUTION = { 800, 600 };
 
 		const std::string PLAYER_ID{ "Hero" };
 

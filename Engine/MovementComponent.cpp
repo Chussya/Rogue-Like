@@ -1,6 +1,8 @@
 #include "pch.h"
 
+#include "Logger.h"
 #include "MovementComponent.h"
+#include "HealthArmorComponent.h"
 
 namespace CustomEngine
 {
@@ -33,6 +35,13 @@ namespace CustomEngine
 
 	void MovementComponent::update(float deltaTime)
 	{
+		HealthArmorComponent* health = ptrGameObject->getComponent<HealthArmorComponent>();
+		if (health != nullptr && health->isDead())
+		{
+			acceleration = {};
+			previousPosition = transform->getWorldPosition();
+			return;
+		}
 		float xAxis = input->getHorizontalAxis();
 		float yAxis = input->getVerticalAxis();
 

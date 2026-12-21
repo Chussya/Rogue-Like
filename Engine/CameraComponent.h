@@ -6,24 +6,23 @@
 
 namespace CustomEngine
 {
-    class CameraComponent : public Component
-    {
-    private:
-        TransformComponent* transform;
-        sf::RenderWindow* window;
-        sf::View* view;
+	class CameraComponent : public Component
+	{
+	private:
+		TransformComponent* transform;
+		sf::RenderWindow* window;
+		sf::View* view;
 
-    public:
-        CameraComponent(GameObject* ptrGameObject);
-        ~CameraComponent();
+	public:
+		CameraComponent(GameObject* ptrGameObject);
+		~CameraComponent();
 
-        void setWindow(sf::RenderWindow* window);
-        void zoomBy(const float zoom);
+		void setWindow(sf::RenderWindow* window);
+		void zoomBy(const float zoom);
 
-        void setBaseResolution(const int width, const int height);
+		void setBaseResolution(const int width, const int height);
 
-        void update(float deltaTime) override;
-        void render() override;
-    };
+		void update(float deltaTime) override;
+		void render() override;
+	};
 }
-

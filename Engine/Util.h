@@ -15,6 +15,12 @@ namespace CustomEngine
 	class Util
 	{
 	public:
+		class UTime
+		{
+		public:
+			__declspec(dllexport) static std::string getCurrentDateAsString();
+		};
+
 		class UString
 		{
 		public:

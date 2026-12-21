@@ -4,19 +4,19 @@
 
 namespace RoguelikeGame
 {
-    class LevelManager
-    {
-    private:
-        std::unique_ptr<DeveloperLevel> level;
+	class LevelManager
+	{
+	private:
+		std::unique_ptr<DeveloperLevel> level;
 
-        LevelManager(LevelManager const&) = delete;
-        LevelManager& operator=(LevelManager const&) = delete;
+		LevelManager(LevelManager const&) = delete;
+		LevelManager& operator=(LevelManager const&) = delete;
 
-        LevelManager(){}
-        ~LevelManager(){}
+		LevelManager() {}
+		~LevelManager() {}
 
-    public:
-        static LevelManager* getInstance();
-        void loadLevel();
-    };
+	public:
+		static LevelManager* getInstance();
+		void loadLevel();
+	};
 }

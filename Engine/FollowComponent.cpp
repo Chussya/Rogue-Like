@@ -3,6 +3,7 @@
 #include "Settings.h"
 #include "GameWorld.h"
 #include "FollowComponent.h"
+#include "HealthArmorComponent.h"
 
 namespace CustomEngine
 {
@@ -52,6 +53,12 @@ namespace CustomEngine
 			return;
 		}
 
+		auto targetHealth = targetTransform->getGameObject()->getComponent<HealthArmorComponent>();
+		if (targetHealth != nullptr && targetHealth->isDead())
+		{
+			return;
+		}
+
 		Vector2Df currentPos = transform->getWorldPosition();
 		Vector2Df targetPos = targetTransform->getWorldPosition();
 		Vector2Df directionPos = targetPos - currentPos;
@@ -74,5 +81,5 @@ namespace CustomEngine
 		}
 	}
 
-	void FollowComponent::render(){}
+	void FollowComponent::render() {}
 }
