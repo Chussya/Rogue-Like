@@ -3,6 +3,7 @@
 #include "Settings.h"
 #include "GameWorld.h"
 #include "FollowComponent.h"
+#include "HealthArmorComponent.h"
 
 namespace CustomEngine
 {
@@ -48,6 +49,12 @@ namespace CustomEngine
 	void FollowComponent::update(float deltaTime)
 	{
 		if (transform == nullptr || targetTransform == nullptr)
+		{
+			return;
+		}
+
+		auto targetHealth = targetTransform->getGameObject()->getComponent<HealthArmorComponent>();
+		if (targetHealth != nullptr && targetHealth->isDead())
 		{
 			return;
 		}
