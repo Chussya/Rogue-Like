@@ -1,5 +1,6 @@
 #include "pch.h"
 
+#include <algorithm>
 #include "Settings.h"
 #include "GameWorld.h"
 #include "FollowComponent.h"
@@ -66,12 +67,15 @@ namespace CustomEngine
 		// Follower have to located on target's review for following
 		if (std::abs(directionPos.x) <= SETTINGS.CAMERA_RESOLUTION.x && std::abs(directionPos.y) <= SETTINGS.CAMERA_RESOLUTION.y)
 		{
+			if (waypointProvider)
+				directionPos = waypointProvider(currentPos, targetPos) - currentPos;
+
 			float length = directionPos.getLength();
 
 			if (length > 0.001f)
 			{
 				Vector2Df normalized = Vector2Df(directionPos.x / length, directionPos.y / length);
-				transform->moveBy(normalized * speed * deltaTime);
+				transform->moveBy(normalized * std::min(speed * deltaTime, length));
 
 				if (spriteRender)
 				{

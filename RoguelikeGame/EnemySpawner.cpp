@@ -14,6 +14,6 @@ namespace RoguelikeGame
 
 		CustomEngine::Vector2Df spawnPos{ floor->getGameObject()->getComponent<CustomEngine::TransformComponent>()->getWorldPosition() };
 
-		std::make_unique<Enemy>(spawnPos);
+		std::make_unique<Enemy>(spawnPos, level->getNavigation());
 	}
 }

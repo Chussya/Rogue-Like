@@ -176,6 +176,8 @@
     <ClCompile Include="Floor.cpp" />
     <ClCompile Include="GameMain.cpp" />
     <ClCompile Include="LevelManager.cpp" />
+    <ClCompile Include="MazeGenerator.cpp" />
+    <ClCompile Include="MazeNavigation.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Wall.cpp" />
   </ItemGroup>
@@ -186,6 +188,8 @@
     <ClInclude Include="EnemySpawner.h" />
     <ClInclude Include="Floor.h" />
     <ClInclude Include="LevelManager.h" />
+    <ClInclude Include="MazeGenerator.h" />
+    <ClInclude Include="MazeNavigation.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Wall.h" />
   </ItemGroup>

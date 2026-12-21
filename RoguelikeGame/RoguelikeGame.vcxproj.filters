@@ -28,6 +28,12 @@
     <ClCompile Include="LevelManager.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="MazeGenerator.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="MazeNavigation.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Player.h">
@@ -52,6 +58,12 @@
       <Filter>Headers</Filter>
     </ClInclude>
     <ClInclude Include="LevelManager.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="MazeGenerator.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="MazeNavigation.h">
       <Filter>Headers</Filter>
     </ClInclude>
   </ItemGroup>

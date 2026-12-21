@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include "Component.h"
 #include "TransformComponent.h"
 #include "SpriteRendererComponent.h"
@@ -13,6 +14,8 @@ namespace CustomEngine
 		TransformComponent* targetTransform{ nullptr };
 		SpriteRendererComponent* spriteRender{ nullptr };
 
+		std::function<Vector2Df(Vector2Df, Vector2Df)> waypointProvider;
+
 		float speed{ 100.f };
 
 	public:
@@ -20,6 +23,7 @@ namespace CustomEngine
 
 		void setHeroAsTarget();
 		void setTarget(GameObject* traget);
+		void setWaypointProvider(std::function<Vector2Df(Vector2Df, Vector2Df)> provider) { waypointProvider = provider; }
 		void setSpeed(const float speed);
 		float getSpeed() const;
 

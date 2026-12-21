@@ -1,4 +1,5 @@
 #include "Enemy.h"
+#include "MazeNavigation.h"
 
 #include "ResourceSystem.h"
 #include "FollowComponent.h"
@@ -12,7 +13,7 @@
 
 namespace RoguelikeGame
 {
-	Enemy::Enemy(const CustomEngine::Vector2Df& position)
+	Enemy::Enemy(const CustomEngine::Vector2Df& position, std::shared_ptr<MazeNavigation> navigation)
 	{
 		ptrGameObject = CustomEngine::GameWorld::getInstance()->createGameObject("Nito");
 		auto transform = ptrGameObject->getComponent<CustomEngine::TransformComponent>();
@@ -20,10 +21,15 @@ namespace RoguelikeGame
 
 		auto renderer = ptrGameObject->addComponent<CustomEngine::SpriteRendererComponent>();
 		renderer->setTexture(*CustomEngine::ResourceSystem::getInstance()->getTextureShared("txtr_enemy"));
-		renderer->setPixelSize(128, 128);
+		renderer->setPixelSize(64, 64);
 
 		auto follower = ptrGameObject->addComponent<CustomEngine::FollowComponent>();
 		follower->setHeroAsTarget();
+		if (navigation)
+			follower->setWaypointProvider([navigation](CustomEngine::Vector2Df position, CustomEngine::Vector2Df target)
+			{
+				return navigation->getWaypoint(position, target);
+			});
 		follower->setSpeed(100.f);
 
 		auto rigidbody = ptrGameObject->addComponent<CustomEngine::RigidbodyComponent>();

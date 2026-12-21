@@ -22,7 +22,7 @@ namespace RoguelikeGame
 
 		auto renderer = ptrGameObject->addComponent<CustomEngine::SpriteRendererComponent>();
 		renderer->setTexture(*CustomEngine::ResourceSystem::getInstance()->getTextureShared("txtr_player"));
-		renderer->setPixelSize(128, 128);
+		renderer->setPixelSize(64, 64);
 
 		auto camera = ptrGameObject->addComponent<CustomEngine::CameraComponent>();
 		camera->setWindow(&CustomEngine::RenderSystem::getInstance()->getMainWindow());
