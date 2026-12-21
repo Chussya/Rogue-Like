@@ -8,151 +8,144 @@
 
 namespace CustomEngine
 {
-	class TransformComponent;
+    class TransformComponent;
 
-	class GameObject
-	{
-	private:
-		std::string name;
+    class GameObject
+    {
+      private:
+        std::string name;
 
-		std::vector<GameObject*> children = {};
-		std::vector<Component*> components{};
+        std::vector<GameObject *> children = {};
+        std::vector<Component *> components{};
 
-		void addChild(GameObject* child);
-		void removeChild(GameObject* child);
+        void addChild(GameObject *child);
+        void removeChild(GameObject *child);
 
-	public:
-		GameObject();
-		GameObject(std::string name);
-		~GameObject();
+      public:
+        GameObject();
+        GameObject(std::string name);
+        ~GameObject();
 
-		template<typename C>
-		C* addComponent()
-		{
-			static_assert(std::is_base_of<Component, C>::value, "Component type must derive from Component.");
+        template <typename C> C *addComponent()
+        {
+            static_assert(std::is_base_of<Component, C>::value, "Component type must derive from Component.");
 
-			if constexpr (std::is_same<C, TransformComponent>::value)
-			{
-				const bool alreadyHasTransform = getComponent<TransformComponent>() != nullptr;
-				assert(!alreadyHasTransform && "GameObject can only have one TransformComponent.");
-				if (alreadyHasTransform) return nullptr;
+            if constexpr (std::is_same<C, TransformComponent>::value)
+            {
+                const bool alreadyHasTransform = getComponent<TransformComponent>() != nullptr;
+                assert(!alreadyHasTransform && "GameObject can only have one TransformComponent.");
+                if (alreadyHasTransform)
+                    return nullptr;
+            }
 
-			}
+            C *component = new C(this);
 
-			C* component = new C(this);
+            components.push_back(component);
 
-			components.push_back(component);
+            std::cout << "Add new component: " << component << std::endl;
 
-			std::cout << "Add new component: " << component << std::endl;
+            return component;
+        }
 
-			return component;
-		}
+        template <typename C, typename... Args> C *addComponent(Args &&...args)
+        {
+            static_assert(std::is_base_of<Component, C>::value, "Component type must derive from Component.");
 
-		template <typename C, typename... Args> C* addComponent(Args &&...args)
-		{
-			static_assert(std::is_base_of<Component, C>::value, "Component type must derive from Component.");
+            if constexpr (std::is_same<C, TransformComponent>::value)
+            {
+                const bool alreadyHasTransform = getComponent<TransformComponent>() != nullptr;
+                assert(!alreadyHasTransform && "GameObject can only have one TransformComponent.");
+                if (alreadyHasTransform)
+                    return nullptr;
+            }
 
+            C *newComponent = new C(this, std::forward<Args>(args)...);
+            components.push_back(newComponent);
 
-			if constexpr (std::is_same<C, TransformComponent>::value)
-			{
-				const bool alreadyHasTransform = getComponent<TransformComponent>() != nullptr;
-				assert(!alreadyHasTransform && "GameObject can only have one TransformComponent.");
-				if (alreadyHasTransform) return nullptr;
-			}
+            return newComponent;
+        }
 
-			C* newComponent = new C(this, std::forward<Args>(args)...);
-			components.push_back(newComponent);
+        void removeComponent(Component *component)
+        {
+            components.erase(std::remove_if(components.begin(), components.end(),
+                                            [component](Component *obj) { return obj == component; }),
+                             components.end());
+            delete component;
 
-			return newComponent;
-		}
+            std::cout << "Components have been deleted.";
+        }
 
-		void removeComponent(Component* component)
-		{
-			components.erase(std::remove_if(components.begin(), components.end(),
-				[component](Component* obj)
-				{
-					return obj == component;
-				}), components.end());
-			delete component;
+        template <typename C> C *getComponent() const
+        {
+            for (const auto &component : components)
+            {
+                if (auto casted = dynamic_cast<C *>(component))
+                {
+                    return casted;
+                }
+            }
+            return nullptr;
+        }
 
-			std::cout << "Components have been deleted.";
-		}
+        template <typename T> T *getComponentInChildren() const
+        {
+            T *component = getComponent<T>();
+            if (component != nullptr || children.size() == 0)
+            {
+                return component;
+            }
 
-		template<typename C>
-		C* getComponent() const
-		{
-			for (const auto& component : components)
-			{
-				if (auto casted = dynamic_cast<C*>(component))
-				{
-					return casted;
-				}
-			}
-			return nullptr;
-		}
+            for (const auto &child : children)
+            {
+                T *childComponent = child->getComponentInChildren<T>();
+                if (childComponent != nullptr)
+                {
+                    return childComponent;
+                }
+            }
 
-		template <typename T>
-		T* getComponentInChildren() const
-		{
-			T* component = getComponent<T>();
-			if (component != nullptr || children.size() == 0)
-			{
-				return component;
-			}
+            return nullptr;
+        }
 
-			for (const auto& child : children)
-			{
-				T* childComponent = child->getComponentInChildren<T>();
-				if (childComponent != nullptr)
-				{
-					return childComponent;
-				}
-			}
+        template <typename T> std::vector<T *> getComponents() const
+        {
+            std::vector<T *> result;
+            for (const auto &component : components)
+            {
+                if (auto casted = dynamic_cast<T *>(component))
+                {
+                    result.push_back(casted);
+                }
+            }
+            return result;
+        }
 
-			return nullptr;
-		}
+        template <typename T> std::vector<T *> getComponentsInChildren() const
+        {
+            std::vector<T *> result;
+            for (const auto &component : getComponents<T>())
+            {
+                result.push_back(component);
+            }
 
-		template <typename T>
-		std::vector<T*> getComponents() const
-		{
-			std::vector<T*> result;
-			for (const auto& component : components)
-			{
-				if (auto casted = dynamic_cast<T*>(component))
-				{
-					result.push_back(casted);
-				}
-			}
-			return result;
-		}
+            for (const auto &child : children)
+            {
+                for (const auto &childComponent : child->getComponentsInChildren<T>())
+                {
+                    result.push_back(childComponent);
+                }
+            }
 
-		template <typename T>
-		std::vector<T*> getComponentsInChildren() const
-		{
-			std::vector<T*> result;
-			for (const auto& component : getComponents<T>())
-			{
-				result.push_back(component);
-			}
+            return result;
+        }
 
-			for (const auto& child : children)
-			{
-				for (const auto& childComponent : child->getComponentsInChildren<T>())
-				{
-					result.push_back(childComponent);
-				}
-			}
+        std::string getName() const;
+        void print(int depth = 0) const;
 
-			return result;
-		}
+        void update(float deltaTime);
+        void render();
 
-		std::string getName() const;
-		void print(int depth = 0) const;
-
-		void update(float deltaTime);
-		void render();
-
-		friend class GameWorld;
-		friend class TransformComponent;
-	};
-}
+        friend class GameWorld;
+        friend class TransformComponent;
+    };
+} // namespace CustomEngine

@@ -1,33 +1,33 @@
 #include "LevelManager.h"
 
-#include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <iostream>
 
-#include "pch.h"
 #include "Enemy.h"
+#include "pch.h"
 
 namespace RoguelikeGame
 {
 
-	LevelManager* LevelManager::getInstance()
-	{
-		static LevelManager levels;
-		return &levels;
-	}
+    LevelManager *LevelManager::getInstance()
+    {
+        static LevelManager levels;
+        return &levels;
+    }
 
-	void LevelManager::loadLevel()
-	{
-		if (level == nullptr)
-		{
-			level = std::make_unique<DeveloperLevel>();
-		}
-		level->start();
+    void LevelManager::loadLevel()
+    {
+        if (level == nullptr)
+        {
+            level = std::make_unique<DeveloperLevel>();
+        }
+        level->start();
 
-		// seed for random positions
-		std::srand((int)std::time(nullptr));
+        // seed for random positions
+        std::srand((int)std::time(nullptr));
 
-		level->createSpawner();
-	}
+        level->createSpawner();
+    }
 
-}
+} // namespace RoguelikeGame

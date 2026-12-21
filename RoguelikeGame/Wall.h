@@ -4,12 +4,12 @@
 
 namespace RoguelikeGame
 {
-	class Wall
-	{
-	private:
-		CustomEngine::GameObject* ptrGameObject;
+    class Wall
+    {
+      private:
+        CustomEngine::GameObject *ptrGameObject;
 
-	public:
-		Wall(const CustomEngine::Vector2Df& position);
-	};
-}
+      public:
+        Wall(const CustomEngine::Vector2Df &position);
+    };
+} // namespace RoguelikeGame

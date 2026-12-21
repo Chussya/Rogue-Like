@@ -1,44 +1,47 @@
 #pragma once
 
-#include <iostream>
 #include <array>
+#include <iostream>
 
-#include "Scene.h"
-#include "Player.h"
+#include "CustomMusic.h"
 #include "Enemy.h"
 #include "Floor.h"
-#include "Wall.h"
-#include "CustomMusic.h"
 #include "MazeNavigation.h"
+#include "Player.h"
+#include "Scene.h"
+#include "Wall.h"
 
 using namespace CustomEngine;
 
 namespace RoguelikeGame
 {
-	class DeveloperLevel : public Scene
-	{
-	private:
-		std::shared_ptr<CustomMusic> music;
-		std::shared_ptr<Player> player;
-		std::shared_ptr<Enemy> enemy;
-		std::shared_ptr<MazeNavigation> navigation;
-		std::vector<std::unique_ptr<Floor>> floors;
-		std::vector<std::unique_ptr<Wall>> walls;
+    class DeveloperLevel : public Scene
+    {
+      private:
+        std::shared_ptr<CustomMusic> music;
+        std::shared_ptr<Player> player;
+        std::shared_ptr<Enemy> enemy;
+        std::shared_ptr<MazeNavigation> navigation;
+        std::vector<std::unique_ptr<Floor>> floors;
+        std::vector<std::unique_ptr<Wall>> walls;
 
-	public:
-		// getters and setters
+      public:
+        // getters and setters
 
-		std::vector<std::unique_ptr<Floor>>& getFloors();
-		std::shared_ptr<MazeNavigation> getNavigation() const { return navigation; }
+        std::vector<std::unique_ptr<Floor>> &getFloors();
+        std::shared_ptr<MazeNavigation> getNavigation() const
+        {
+            return navigation;
+        }
 
-		// core methods
+        // core methods
 
-		void start() override;
-		void restart() override;
-		void stop() override;
+        void start() override;
+        void restart() override;
+        void stop() override;
 
-		// additional methods
+        // additional methods
 
-		void createSpawner();
-	};
-}
+        void createSpawner();
+    };
+} // namespace RoguelikeGame

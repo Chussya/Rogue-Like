@@ -8,18 +8,18 @@ namespace RoguelikeGame
 {
     class MazeNavigation
     {
-    public:
-        explicit MazeNavigation(const MazeGenerator& maze);
+      public:
+        explicit MazeNavigation(const MazeGenerator &maze);
         CustomEngine::Vector2Df getWaypoint(CustomEngine::Vector2Df position, CustomEngine::Vector2Df target);
 
-    private:
+      private:
         int width;
         int height;
-        int targetIndex{ -1 };
+        int targetIndex{-1};
         std::vector<bool> walkable;
         std::vector<int> distances;
 
         int indexAt(CustomEngine::Vector2Df position) const;
         void rebuild(int target);
     };
-}
+} // namespace RoguelikeGame
