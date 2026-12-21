@@ -1,24 +1,26 @@
 #pragma once
 
-#include "Vector2D.h"
-#include "GameWorld.h"
-#include "GameObject.h"
-#include "RenderSystem.h"
-#include "InputComponent.h"
+#include <memory>
+
 #include "CameraComponent.h"
+#include "GameObject.h"
+#include "GameWorld.h"
+#include "InputComponent.h"
+#include "RenderSystem.h"
 #include "SpriteRendererComponent.h"
+#include "Vector2D.h"
 
 namespace RoguelikeGame
 {
-	class Enemy
-	{
-	private:
-		CustomEngine::GameObject* ptrGameObject;
+    class MazeNavigation;
+    class Enemy
+    {
+      private:
+        CustomEngine::GameObject *ptrGameObject;
 
-	public:
-		Enemy(const CustomEngine::Vector2Df& position);
+      public:
+        Enemy(const CustomEngine::Vector2Df &position, std::shared_ptr<MazeNavigation> navigation);
 
-		CustomEngine::GameObject* getGameObject();
-	};
-}
-
+        CustomEngine::GameObject *getGameObject();
+    };
+} // namespace RoguelikeGame

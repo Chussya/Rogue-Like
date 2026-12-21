@@ -4,10 +4,9 @@
 
 namespace RoguelikeGame
 {
-	class EnemySpawner
-	{
-	public:
-		void spawn(DeveloperLevel* level);
-	};
-}
-
+    class EnemySpawner
+    {
+      public:
+        void spawn(DeveloperLevel *level);
+    };
+} // namespace RoguelikeGame

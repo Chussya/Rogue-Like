@@ -1,28 +1,28 @@
 #pragma once
 
-#include <cmath> 
+#include <array>
+#include <cmath>
 #include <iostream>
 #include <vector>
-#include <array>
 
 #include "Vector2D.h"
 
 namespace CustomEngine
 {
-	class Matrix2D
-	{
-	private:
-		std::array<std::array<float, 3>, 3> m;
+    class Matrix2D
+    {
+      private:
+        std::array<std::array<float, 3>, 3> m;
 
-	public:
-		Matrix2D();
-		Matrix2D(float a00, float a01, float a02, float a10, float a11, float a12, float a20, float a21, float a22);
-		Matrix2D(Vector2Df position, float angle, Vector2Df scale);
+      public:
+        Matrix2D();
+        Matrix2D(float a00, float a01, float a02, float a10, float a11, float a12, float a20, float a21, float a22);
+        Matrix2D(Vector2Df position, float angle, Vector2Df scale);
 
-		Matrix2D operator*(const Matrix2D& other) const;
+        Matrix2D operator*(const Matrix2D &other) const;
 
-		const std::array<std::array<float, 3>, 3>& getMatrix() const;
-		Matrix2D getInversed() const;
-		void print() const;
-	};
-}
+        const std::array<std::array<float, 3>, 3> &getMatrix() const;
+        Matrix2D getInversed() const;
+        void print() const;
+    };
+} // namespace CustomEngine

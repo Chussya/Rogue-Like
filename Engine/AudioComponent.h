@@ -6,26 +6,26 @@
 
 namespace CustomEngine
 {
-	class AudioComponent : public Component
-	{
-	private:
-		sf::Sound* sound;
+    class AudioComponent : public Component
+    {
+      private:
+        sf::Sound *sound;
 
-	public:
-		AudioComponent(GameObject* gameObject);
-		~AudioComponent();
+      public:
+        AudioComponent(GameObject *gameObject);
+        ~AudioComponent();
 
-		void setAudio(const sf::SoundBuffer& audio);
-		void setLoop(bool loop);
+        void setAudio(const sf::SoundBuffer &audio);
+        void setLoop(bool loop);
 
-		void setVolume(float volume);
-		void play();
-		void stop();
-		void pause();
-		void resume();
+        void setVolume(float volume);
+        void play();
+        void stop();
+        void pause();
+        void resume();
 
-		// Inherited via Component
-		void update(float deltaTime) override;
-		void render() override;
-	};
-}
+        // Inherited via Component
+        void update(float deltaTime) override;
+        void render() override;
+    };
+} // namespace CustomEngine

@@ -5,25 +5,25 @@
 
 namespace CustomEngine
 {
-	class MovementComponent : public Component
-	{
-	private:
-		InputComponent* input;
-		TransformComponent* transform;
+    class MovementComponent : public Component
+    {
+      private:
+        InputComponent *input;
+        TransformComponent *transform;
 
-		float speed{ 0 };
-		Vector2Df previousPosition = { 0, 0 };
-		Vector2Df acceleration = { 0, 0 };
+        float speed{0};
+        Vector2Df previousPosition = {0, 0};
+        Vector2Df acceleration = {0, 0};
 
-	public:
-		MovementComponent(GameObject* ptrGameObject);
+      public:
+        MovementComponent(GameObject *ptrGameObject);
 
-		void setSpeed(float speed);
-		float getSpeed() const;
-		float getAccelerationSquared() const;
+        void setSpeed(float speed);
+        float getSpeed() const;
+        float getAccelerationSquared() const;
 
-		// Inherited via Component
-		void update(float deltaTime) override;
-		void render() override;
-	};
-}
+        // Inherited via Component
+        void update(float deltaTime) override;
+        void render() override;
+    };
+} // namespace CustomEngine

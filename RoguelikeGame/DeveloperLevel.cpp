@@ -1,100 +1,84 @@
 #include "DeveloperLevel.h"
-
 #include "EnemySpawner.h"
+#include "MazeGenerator.h"
+
+#include "ResourceSystem.h"
+#include "RigidbodyComponent.h"
+#include "SpriteColliderComponent.h"
+#include "SpriteRendererComponent.h"
 
 using namespace CustomEngine;
 
 namespace RoguelikeGame
 {
-	std::vector<std::unique_ptr<Floor>>& DeveloperLevel::getFloors()
-	{
-		return floors;
-	}
+    std::vector<std::unique_ptr<Floor>> &DeveloperLevel::getFloors()
+    {
+        return floors;
+    }
 
-	void DeveloperLevel::start()
-	{
-		int width = 15;
-		int height = 15;
+    void DeveloperLevel::start()
+    {
+        constexpr int minGatePathLength = 20;
+        MazeGenerator maze(15, 15, minGatePathLength);
+        maze.generate();
+        navigation = std::make_shared<MazeNavigation>(maze);
+        for (int y = 0; y < maze.getHeight(); ++y)
+        {
+            for (int x = 0; x < maze.getWidth(); ++x)
+            {
+                const Vector2Df position{x * 128.f, y * 128.f};
+                const auto tile = maze.getTile(x, y);
+                if (tile == MazeGenerator::Tile::Wall)
+                {
+                    walls.push_back(std::make_unique<Wall>(position));
+                    continue;
+                }
 
-		for (int y = 0; y < height + 1; y++)
-		{
-			for (int x = 0; x < width + 1; x++)
-			{
-				//if not wall place
-				if (x != 0 && x != width && y != 0 && y != height)
-				{
-					floors.push_back(std::make_unique<Floor>(std::forward<CustomEngine::Vector2Df>({ x * 128.f, y * 128.f })));
-				}
+                floors.push_back(std::make_unique<Floor>(position));
 
-				//if left-bottom corner
-				if (x == 0 && y == 0)
-				{
-					walls.push_back(std::make_unique<Wall>(std::forward<CustomEngine::Vector2Df>({ x * 128.f, y * 128.f })));
-				}
+                if (tile == MazeGenerator::Tile::Entrance || tile == MazeGenerator::Tile::Exit)
+                {
+                    auto marker = GameWorld::getInstance()->createGameObject(
+                        tile == MazeGenerator::Tile::Entrance ? "Entrance" : "Exit");
+                    marker->getComponent<TransformComponent>()->setWorldPosition(position);
 
-				//if right-bottom corner
-				if (x == width && y == 0)
-				{
-					walls.push_back(std::make_unique<Wall>(std::forward<CustomEngine::Vector2Df>({ x * 128.f, y * 128.f })));
-				}
+                    auto renderer = marker->addComponent<SpriteRendererComponent>();
+                    renderer->setTexture(*ResourceSystem::getInstance()->getTextureShared("txtr_entrance"));
+                    renderer->setPixelSize(128, 128);
 
-				//if left-top corner
-				if (x == 0 && y == height)
-				{
-					walls.push_back(std::make_unique<Wall>(std::forward<CustomEngine::Vector2Df>({ x * 128.f, y * 128.f })));
-				}
+                    // Gates mark the edge of the map and remain solid until level
+                    // transitions are implemented.
+                    auto body = marker->addComponent<RigidbodyComponent>();
+                    body->setKinematic(true);
+                    marker->addComponent<SpriteColliderComponent>();
+                }
+            }
+        }
+        const auto start = maze.getPlayerStart();
+        player = std::make_shared<Player>(Vector2Df{start.x * 128.f, start.y * 128.f});
+        music = std::make_unique<CustomMusic>("m_dungeonAmb");
+    }
 
-				//if right-top corner
-				if (x == width && y == height)
-				{
-					walls.push_back(std::make_unique<Wall>(std::forward<CustomEngine::Vector2Df>({ x * 128.f, y * 128.f })));
-				}
+    void DeveloperLevel::restart()
+    {
+        stop();
+        start();
+    }
 
-				//if left (not corner)
-				if (x == 0 && y != height && y != 0)
-				{
-					floors.push_back(std::make_unique<Floor>(std::forward<CustomEngine::Vector2Df>({ x * 128.f, y * 128.f })));
-					walls.push_back(std::make_unique<Wall>(std::forward<CustomEngine::Vector2Df>({ x * 128.f, y * 128.f })));
-				}
+    void DeveloperLevel::stop()
+    {
+        GameWorld::getInstance()->clear();
+        floors.clear();
+        walls.clear();
+        player.reset();
+        enemy.reset();
+        music.reset();
+        navigation.reset();
+    }
 
-				//if right (not corner)
-				if (x == width && y != height && y != 0)
-				{
-					floors.push_back(std::make_unique<Floor>(std::forward<CustomEngine::Vector2Df>({ x * 128.f, y * 128.f })));
-					walls.push_back(std::make_unique<Wall>(std::forward<CustomEngine::Vector2Df>({ x * 128.f, y * 128.f })));
-				}
-
-				//if bottom (not corner)
-				if (y == 0 && x != width && x != 0)
-				{
-					walls.push_back(std::make_unique<Wall>(std::forward<CustomEngine::Vector2Df>({ x * 128.f, y * 128.f })));
-				}
-
-				//if top (not corner)
-				if (y == height && x != width && x != 0)
-				{
-					walls.push_back(std::make_unique<Wall>(std::forward<CustomEngine::Vector2Df>({ x * 128.f, y * 128.f })));
-				}
-			}
-		}
-		player = std::make_shared<Player>(std::forward<CustomEngine::Vector2Df>({ width / 2 * 128.f, height / 2 * 128.f }));
-		music = std::make_unique<CustomMusic>("m_dungeonAmb");
-	}
-
-	void DeveloperLevel::restart()
-	{
-		stop();
-		start();
-	}
-
-	void DeveloperLevel::stop()
-	{
-		GameWorld::getInstance()->clear();
-	}
-
-	void DeveloperLevel::createSpawner()
-	{
-		auto enemySpawner = std::make_shared<EnemySpawner>();
-		enemySpawner->spawn(this);
-	}
-}
+    void DeveloperLevel::createSpawner()
+    {
+        auto enemySpawner = std::make_shared<EnemySpawner>();
+        enemySpawner->spawn(this);
+    }
+} // namespace RoguelikeGame

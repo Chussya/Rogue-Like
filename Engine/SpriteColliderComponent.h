@@ -3,21 +3,21 @@
 #include <SFML/Graphics/Sprite.hpp>
 
 #include "ColliderComponent.h"
-#include "SpriteRendererComponent.h"
 #include "RenderSystem.h"
+#include "SpriteRendererComponent.h"
 
 namespace CustomEngine
 {
-	class SpriteColliderComponent : public ColliderComponent
-	{
-	private:
-		const sf::Sprite* sprite;
+    class SpriteColliderComponent : public ColliderComponent
+    {
+      private:
+        const sf::Sprite *sprite;
 
-	public:
-		SpriteColliderComponent(GameObject* gameObject);
-		~SpriteColliderComponent();
+      public:
+        SpriteColliderComponent(GameObject *gameObject);
+        ~SpriteColliderComponent();
 
-		void update(float deltaTime) override;
-		void render() override;
-	};
-}
+        void update(float deltaTime) override;
+        void render() override;
+    };
+} // namespace CustomEngine

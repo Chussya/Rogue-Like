@@ -1,30 +1,37 @@
 #pragma once
 
 #include "Component.h"
-#include "TransformComponent.h"
 #include "SpriteRendererComponent.h"
+#include "TransformComponent.h"
+#include <functional>
 
 namespace CustomEngine
 {
-	class FollowComponent : public Component
-	{
-	private:
-		TransformComponent* transform{ nullptr };
-		TransformComponent* targetTransform{ nullptr };
-		SpriteRendererComponent* spriteRender{ nullptr };
+    class FollowComponent : public Component
+    {
+      private:
+        TransformComponent *transform{nullptr};
+        TransformComponent *targetTransform{nullptr};
+        SpriteRendererComponent *spriteRender{nullptr};
 
-		float speed{ 100.f };
+        std::function<Vector2Df(Vector2Df, Vector2Df)> waypointProvider;
 
-	public:
-		FollowComponent(GameObject* gameObject);
+        float speed{100.f};
 
-		void setHeroAsTarget();
-		void setTarget(GameObject* traget);
-		void setSpeed(const float speed);
-		float getSpeed() const;
+      public:
+        FollowComponent(GameObject *gameObject);
 
-		// Inherited via Component
-		void update(float deltaTime) override;
-		void render() override;
-	};
-}
+        void setHeroAsTarget();
+        void setTarget(GameObject *traget);
+        void setWaypointProvider(std::function<Vector2Df(Vector2Df, Vector2Df)> provider)
+        {
+            waypointProvider = provider;
+        }
+        void setSpeed(const float speed);
+        float getSpeed() const;
+
+        // Inherited via Component
+        void update(float deltaTime) override;
+        void render() override;
+    };
+} // namespace CustomEngine

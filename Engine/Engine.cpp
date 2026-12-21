@@ -9,54 +9,54 @@
 
 namespace CustomEngine
 {
-	// Private
+    // Private
 
-	Engine::Engine()
-	{
-		unsigned int seed = (unsigned int)time(nullptr);
-		srand(seed);
-	}
+    Engine::Engine()
+    {
+        unsigned int seed = (unsigned int)time(nullptr);
+        srand(seed);
+    }
 
-	// Public
+    // Public
 
-	Engine* Engine::getInstance()
-	{
-		static Engine instance;
+    Engine *Engine::getInstance()
+    {
+        static Engine instance;
 
-		return &instance;
-	}
+        return &instance;
+    }
 
-	void Engine::run()
-	{
-		sf::Clock gameClock;
-		sf::Event event;
+    void Engine::run()
+    {
+        sf::Clock gameClock;
+        sf::Event event;
 
-		while (RenderSystem::getInstance()->getMainWindow().isOpen())
-		{
-			sf::Time dt = gameClock.restart();
-			float deltaTime = dt.asSeconds();
+        while (RenderSystem::getInstance()->getMainWindow().isOpen())
+        {
+            sf::Time dt = gameClock.restart();
+            float deltaTime = dt.asSeconds();
 
-			while (RenderSystem::getInstance()->getMainWindow().pollEvent(event))
-			{
-				if (event.type == sf::Event::Closed)
-				{
-					RenderSystem::getInstance()->getMainWindow().close();
-				}
-			}
+            while (RenderSystem::getInstance()->getMainWindow().pollEvent(event))
+            {
+                if (event.type == sf::Event::Closed)
+                {
+                    RenderSystem::getInstance()->getMainWindow().close();
+                }
+            }
 
-			if (!RenderSystem::getInstance()->getMainWindow().isOpen())
-			{
-				break;
-			}
+            if (!RenderSystem::getInstance()->getMainWindow().isOpen())
+            {
+                break;
+            }
 
-			RenderSystem::getInstance()->getMainWindow().clear();
+            RenderSystem::getInstance()->getMainWindow().clear();
 
-			GameWorld::getInstance()->update(deltaTime);
-			GameWorld::getInstance()->fixedUpdate(deltaTime);
-			GameWorld::getInstance()->render();
-			GameWorld::getInstance()->lateUpdate();
+            GameWorld::getInstance()->update(deltaTime);
+            GameWorld::getInstance()->fixedUpdate(deltaTime);
+            GameWorld::getInstance()->render();
+            GameWorld::getInstance()->lateUpdate();
 
-			RenderSystem::getInstance()->getMainWindow().display();
-		}
-	}
-}
+            RenderSystem::getInstance()->getMainWindow().display();
+        }
+    }
+} // namespace CustomEngine
