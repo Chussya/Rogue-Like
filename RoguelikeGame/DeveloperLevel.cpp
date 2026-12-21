@@ -22,12 +22,14 @@ namespace RoguelikeGame
         MazeGenerator maze(15, 15, minGatePathLength);
         maze.generate();
         navigation = std::make_shared<MazeNavigation>(maze);
+
         for (int y = 0; y < maze.getHeight(); ++y)
         {
             for (int x = 0; x < maze.getWidth(); ++x)
             {
                 const Vector2Df position{x * 128.f, y * 128.f};
                 const auto tile = maze.getTile(x, y);
+
                 if (tile == MazeGenerator::Tile::Wall)
                 {
                     walls.push_back(std::make_unique<Wall>(position));
