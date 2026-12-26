@@ -78,16 +78,26 @@ namespace CustomEngine
     {
     }
 
+    void SpriteRendererComponent::applyWorldTransform(sf::Sprite &target) const
+    {
+        target.setPosition(convert<sf::Vector2f, Vector2Df>(transform->getWorldPosition()));
+        target.setRotation(transform->getWorldRotation());
+        const auto transformScale = convert<sf::Vector2f, Vector2Df>(transform->getWorldScale());
+        target.setScale({scale.x * transformScale.x, scale.y * transformScale.y});
+    }
+
+    sf::FloatRect SpriteRendererComponent::getWorldBounds() const
+    {
+        sf::Sprite current = *sprite;
+        applyWorldTransform(current);
+        return current.getGlobalBounds();
+    }
+
     void SpriteRendererComponent::render()
     {
         if (sprite != nullptr)
         {
-            sprite->setPosition(convert<sf::Vector2f, Vector2Df>(transform->getWorldPosition()));
-            sprite->setRotation(transform->getWorldRotation());
-
-            auto transformScale = convert<sf::Vector2f, Vector2Df>(transform->getWorldScale());
-            sprite->setScale({scale.x * transformScale.x, scale.y * transformScale.y});
-
+            applyWorldTransform(*sprite);
             RenderSystem::getInstance()->render(*sprite);
         }
     }

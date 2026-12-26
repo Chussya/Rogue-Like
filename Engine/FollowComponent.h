@@ -16,6 +16,7 @@ namespace CustomEngine
 
         std::function<Vector2Df(Vector2Df, Vector2Df)> waypointProvider;
 
+        bool enabled{true};
         float speed{100.f};
 
       public:
@@ -26,6 +27,10 @@ namespace CustomEngine
         void setWaypointProvider(std::function<Vector2Df(Vector2Df, Vector2Df)> provider)
         {
             waypointProvider = provider;
+        }
+        void setEnabled(bool value)
+        {
+            enabled = value;
         }
         void setSpeed(const float speed);
         float getSpeed() const;

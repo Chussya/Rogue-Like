@@ -14,7 +14,7 @@ namespace CustomEngine
             return;
         }
 
-        sprite = gameObject->getComponent<SpriteRendererComponent>()->getSprite();
+        renderer = spriteRenderer;
         PhysicsSystem::getInstance()->subscribe(this);
     }
 
@@ -29,7 +29,7 @@ namespace CustomEngine
 
     void SpriteColliderComponent::update(float deltaTime)
     {
-        bounds = sprite->getGlobalBounds();
+        bounds = renderer->getWorldBounds();
     }
     void SpriteColliderComponent::render()
     {

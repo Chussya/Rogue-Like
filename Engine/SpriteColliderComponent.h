@@ -11,7 +11,7 @@ namespace CustomEngine
     class SpriteColliderComponent : public ColliderComponent
     {
       private:
-        const sf::Sprite *sprite;
+        const SpriteRendererComponent *renderer;
 
       public:
         SpriteColliderComponent(GameObject *gameObject);

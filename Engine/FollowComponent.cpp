@@ -49,7 +49,7 @@ namespace CustomEngine
 
     void FollowComponent::update(float deltaTime)
     {
-        if (transform == nullptr || targetTransform == nullptr)
+        if (!enabled || transform == nullptr || targetTransform == nullptr)
         {
             return;
         }

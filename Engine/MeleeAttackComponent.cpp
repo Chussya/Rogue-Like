@@ -127,8 +127,8 @@ namespace CustomEngine
         if (ownRenderer == nullptr || playerRenderer == nullptr)
             return false;
 
-        sf::FloatRect enemyBounds = ownRenderer->getSprite()->getGlobalBounds();
-        sf::FloatRect playerBounds = playerRenderer->getSprite()->getGlobalBounds();
+        sf::FloatRect enemyBounds = ownRenderer->getWorldBounds();
+        sf::FloatRect playerBounds = playerRenderer->getWorldBounds();
 
         constexpr float contactTolerance = 2.f;
 
@@ -146,7 +146,7 @@ namespace CustomEngine
         if (ownRenderer == nullptr || attack == nullptr)
             return;
 
-        const sf::FloatRect playerBounds = ownRenderer->getSprite()->getGlobalBounds();
+        const sf::FloatRect playerBounds = ownRenderer->getWorldBounds();
         const sf::FloatRect attackBounds{playerBounds.left + (facing.x > 0.f   ? playerBounds.width
                                                               : facing.x < 0.f ? -playerBounds.width
                                                                                : 0.f),
@@ -173,7 +173,7 @@ namespace CustomEngine
             if (renderer == nullptr || health == nullptr || health->isDead())
                 continue;
 
-            const sf::FloatRect targetBounds = renderer->getSprite()->getGlobalBounds();
+            const sf::FloatRect targetBounds = renderer->getWorldBounds();
 
             if (!attackBounds.intersects(targetBounds))
                 continue;

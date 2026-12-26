@@ -26,6 +26,7 @@ namespace RoguelikeGame
         float firstAttackDelay{0.5f};
         std::optional<float> attackInterval{1.f};
         bool dieAfterAttack{false};
+        std::optional<float> explosionRadius{};
     };
 
     class Enemy : public Character

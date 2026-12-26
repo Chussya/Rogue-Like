@@ -2,6 +2,7 @@
 #include "MazeNavigation.h"
 
 #include "AttackComponent.h"
+#include "ExplosionComponent.h"
 #include "FollowComponent.h"
 #include "HealthArmorComponent.h"
 #include "MovementComponent.h"
@@ -33,9 +34,14 @@ namespace RoguelikeGame
         auto collider = ptrGameObject->addComponent<CustomEngine::SpriteColliderComponent>();
 
         auto attackComponent = ptrGameObject->addComponent<CustomEngine::AttackComponent>(settings.damage);
-        ptrGameObject->addComponent<CustomEngine::MeleeAttackComponent>(
-            CustomEngine::MeleeAttackComponent::EMode::EnemyContact, attackComponent, settings.hitSound,
-            settings.soundVolume, settings.firstAttackDelay, settings.attackInterval, settings.dieAfterAttack);
+        if (settings.explosionRadius)
+            ptrGameObject->addComponent<CustomEngine::ExplosionComponent>(attackComponent, settings.firstAttackDelay,
+                                                                          *settings.explosionRadius, settings.hitSound,
+                                                                          settings.soundVolume);
+        else
+            ptrGameObject->addComponent<CustomEngine::MeleeAttackComponent>(
+                CustomEngine::MeleeAttackComponent::EMode::EnemyContact, attackComponent, settings.hitSound,
+                settings.soundVolume, settings.firstAttackDelay, settings.attackInterval, settings.dieAfterAttack);
     }
 
 } // namespace RoguelikeGame

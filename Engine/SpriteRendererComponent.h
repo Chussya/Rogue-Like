@@ -17,12 +17,14 @@ namespace CustomEngine
         Vector2Df scale;
         sf::Sprite *sprite;
         TransformComponent *transform;
+        void applyWorldTransform(sf::Sprite &target) const;
 
       public:
         SpriteRendererComponent(GameObject *ptrGameObject);
         ~SpriteRendererComponent();
 
         const sf::Sprite *getSprite() const;
+        sf::FloatRect getWorldBounds() const;
         void setTexture(const sf::Texture &texture);
         void setPixelSize(const int width, const int height);
 
