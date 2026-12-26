@@ -1,5 +1,6 @@
-#include "HealthDisplayComponent.h"
 #include "pch.h"
+
+#include "HealthDisplayComponent.h"
 
 #include <iomanip>
 #include <sstream>

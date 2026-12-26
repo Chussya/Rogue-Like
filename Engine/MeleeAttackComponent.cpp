@@ -1,7 +1,8 @@
-#include "MeleeAttackComponent.h"
 #include "pch.h"
 
 #include <cmath>
+
+#include "MeleeAttackComponent.h"
 
 #include "GameWorld.h"
 #include "HealthArmorComponent.h"

@@ -46,8 +46,8 @@ namespace RoguelikeGame
         int width;
         int height;
         int minGatePathLength;
-        std::vector<Tile> tiles;
+        std::vector<Tile> tiles; // Tiles of world object's types
         MazePoint playerStart{};
-        std::mt19937 random;
+        std::mt19937 random;     // random index of frontier
     };
 } // namespace RoguelikeGame

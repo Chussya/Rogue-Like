@@ -29,22 +29,39 @@ namespace RoguelikeGame
             MazePoint to;
         };
         std::vector<Edge> frontier;
-        const MazePoint directions[] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        const MazePoint directions[] =
+        {
+            {1, 0},  // right
+            {-1, 0}, // left
+            {0, 1},  // down
+            {0, -1}  // up
+        };
 
-        auto visit = [&](MazePoint cell) {
-            visited[cell.y * columns + cell.x] = true;
-            tiles[(2 * cell.y + 1) * width + 2 * cell.x + 1] = Tile::Floor;
+        auto getIndex = [](int column, int row, int numOfColumns)
+        {
+            return row * numOfColumns + column;
+        };
 
+        // this lambda will create new paths
+        auto visit = [&](MazePoint cell)
+        {
+            visited[getIndex(cell.x, cell.y, columns)] = true;
+            tiles[getIndex(2 * cell.x + 1, 2 * cell.y + 1, width)] = Tile::Floor;
+
+            // selection of directions
             for (auto direction : directions)
             {
                 MazePoint next{cell.x + direction.x, cell.y + direction.y};
 
                 if (next.x >= 0 && next.x < columns && next.y >= 0 && next.y < rows &&
-                    !visited[next.y * columns + next.x])
+                    !visited[getIndex(next.x, next.y, columns)])
                     frontier.push_back({cell, next});
             }
         };
+
         visit({0, 0});
+
+        // main cycle, where maze was generated:
         while (!frontier.empty())
         {
             std::uniform_int_distribution<std::size_t> pick(0, frontier.size() - 1);
@@ -54,19 +71,21 @@ namespace RoguelikeGame
             frontier[index] = frontier.back();
             frontier.pop_back();
 
-            if (visited[edge.to.y * columns + edge.to.x])
+            if (visited[getIndex(edge.to.x, edge.to.y, columns)])
                 continue;
 
-            tiles[(edge.from.y + edge.to.y + 1) * width + edge.from.x + edge.to.x + 1] = Tile::Floor;
+            tiles[getIndex(edge.from.x + edge.to.x + 1, edge.from.y + edge.to.y + 1, width)] = Tile::Floor;
             visit(edge.to);
         }
 
+        // Create entrance and exit variants
         struct Gate
         {
             MazePoint border;
             MazePoint inside;
         };
         std::vector<Gate> gates;
+
         for (int x = 1; x < width - 1; x += 2)
         {
             gates.push_back({{x, 0}, {x, 1}});
@@ -79,6 +98,7 @@ namespace RoguelikeGame
         }
         std::shuffle(gates.begin(), gates.end(), random);
 
+        // BFS algorythm
         struct GatePair
         {
             std::size_t first;
@@ -93,7 +113,7 @@ namespace RoguelikeGame
             std::vector<int> distance(width * height, -1);
             std::queue<MazePoint> pending;
             const auto start = gates[i].inside;
-            distance[start.y * width + start.x] = 0;
+            distance[getIndex(start.x, start.y, width)] = 0;
             pending.push(start);
 
             while (!pending.empty())
@@ -108,19 +128,19 @@ namespace RoguelikeGame
                     if (next.x < 0 || next.x >= width || next.y < 0 || next.y >= height)
                         continue;
 
-                    const int index = next.y * width + next.x;
+                    const int index = getIndex(next.x, next.y, width);
 
                     if (tiles[index] != Tile::Floor || distance[index] >= 0)
                         continue;
 
-                    distance[index] = distance[current.y * width + current.x] + 1;
+                    distance[index] = distance[getIndex(current.x, current.y, width)] + 1;
                     pending.push(next);
                 }
             }
             for (std::size_t j = i + 1; j < gates.size(); ++j)
             {
                 const auto end = gates[j].inside;
-                const int insideDistance = distance[end.y * width + end.x];
+                const int insideDistance = distance[getIndex(end.x, end.y, width)];
 
                 if (insideDistance <= 0)
                     continue;
@@ -146,8 +166,8 @@ namespace RoguelikeGame
         const Gate entrance = gates[pair.first];
         const Gate exit = gates[pair.second];
 
-        tiles[entrance.border.y * width + entrance.border.x] = Tile::Entrance;
-        tiles[exit.border.y * width + exit.border.x] = Tile::Exit;
+        tiles[getIndex(entrance.border.x, entrance.border.y, width)] = Tile::Entrance;
+        tiles[getIndex(exit.border.x, exit.border.y, width)] = Tile::Exit;
         playerStart = entrance.inside;
     }
 } // namespace RoguelikeGame

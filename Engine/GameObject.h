@@ -1,5 +1,7 @@
 #pragma once
 
+#include <vector>
+#include <string>
 #include <cassert>
 #include <iostream>
 #include <type_traits>

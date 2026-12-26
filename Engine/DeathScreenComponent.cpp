@@ -1,5 +1,6 @@
-#include "DeathScreenComponent.h"
 #include "pch.h"
+
+#include "DeathScreenComponent.h"
 
 #include "RenderSystem.h"
 #include "ResourceSystem.h"
