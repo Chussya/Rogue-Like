@@ -1,6 +1,7 @@
 #pragma once
 
 #include "SFML/Graphics.hpp"
+#include <functional>
 
 namespace CustomEngine
 {
@@ -15,6 +16,6 @@ namespace CustomEngine
         Engine &operator=(const Engine &) = delete;
 
         static Engine *getInstance();
-        void run();
+        void run(const std::function<void()> &afterFrame = {});
     };
 } // namespace CustomEngine

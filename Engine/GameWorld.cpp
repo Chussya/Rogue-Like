@@ -21,6 +21,8 @@ namespace CustomEngine
         for (auto transform : gameObject->getComponentsInChildren<TransformComponent>())
         {
             GameObject *gameObjectToDelete = transform->getGameObject();
+            if (gameObjectToDelete == ptrHero)
+                ptrHero = nullptr;
 
             gameObjects.erase(
                 std::remove_if(gameObjects.begin(), gameObjects.end(),

@@ -30,4 +30,13 @@ namespace RoguelikeGame
         level->createSpawner();
     }
 
+    void LevelManager::update()
+    {
+        if (!level || !level->hasReachedExit())
+            return;
+
+        level->restart();
+        level->createSpawner();
+    }
+
 } // namespace RoguelikeGame

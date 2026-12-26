@@ -26,7 +26,7 @@ namespace CustomEngine
         return &instance;
     }
 
-    void Engine::run()
+    void Engine::run(const std::function<void()> &afterFrame)
     {
         sf::Clock gameClock;
         sf::Event event;
@@ -55,6 +55,9 @@ namespace CustomEngine
             GameWorld::getInstance()->fixedUpdate(deltaTime);
             GameWorld::getInstance()->render();
             GameWorld::getInstance()->lateUpdate();
+
+            if (afterFrame)
+                afterFrame();
 
             RenderSystem::getInstance()->getMainWindow().display();
         }

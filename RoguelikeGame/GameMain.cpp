@@ -32,7 +32,7 @@ int main()
 
     LevelManager::getInstance()->loadLevel();
 
-    CustomEngine::Engine::getInstance()->run();
+    CustomEngine::Engine::getInstance()->run([] { LevelManager::getInstance()->update(); });
 
     return 0;
 }

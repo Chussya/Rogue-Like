@@ -21,6 +21,7 @@ namespace RoguelikeGame
         std::shared_ptr<CustomMusic> music;
         std::shared_ptr<Player> player;
         std::shared_ptr<MazeNavigation> navigation;
+        GameObject *exitMarker{nullptr};
         std::vector<std::unique_ptr<Floor>> floors;
         std::vector<std::unique_ptr<Wall>> walls;
 
@@ -42,5 +43,6 @@ namespace RoguelikeGame
         // additional methods
 
         void createSpawner();
+        bool hasReachedExit() const;
     };
 } // namespace RoguelikeGame

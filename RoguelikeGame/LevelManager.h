@@ -12,11 +12,16 @@ namespace RoguelikeGame
         LevelManager(LevelManager const &) = delete;
         LevelManager &operator=(LevelManager const &) = delete;
 
-        LevelManager() {}
-        ~LevelManager() {}
+        LevelManager()
+        {
+        }
+        ~LevelManager()
+        {
+        }
 
       public:
         static LevelManager *getInstance();
         void loadLevel();
+        void update();
     };
 } // namespace RoguelikeGame
