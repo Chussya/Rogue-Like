@@ -1,6 +1,8 @@
 #include "pch.h"
 
+#include <algorithm>
 #include <cmath>
+#include <stdexcept>
 
 #include "MeleeAttackComponent.h"
 
@@ -13,9 +15,15 @@
 namespace CustomEngine
 {
     MeleeAttackComponent::MeleeAttackComponent(GameObject *gameObject, EMode mode, AttackComponent *attackComponent,
-                                               const std::string &hitSoundName, float hitSoundVolume)
-        : Component(gameObject), mode(mode), attack(attackComponent)
+                                               const std::string &hitSoundName, float hitSoundVolume,
+                                               float firstAttackDelay, std::optional<float> attackInterval,
+                                               bool dieAfterAttack)
+        : Component(gameObject), mode(mode), attack(attackComponent), firstAttackDelay(firstAttackDelay),
+          enemyAttackInterval(attackInterval), contactTimer(firstAttackDelay), dieAfterAttack(dieAfterAttack)
     {
+        if (!std::isfinite(firstAttackDelay) || firstAttackDelay < 0.f ||
+            (attackInterval && (!std::isfinite(*attackInterval) || *attackInterval < 0.f)))
+            throw std::invalid_argument("Attack delays must be finite non-negative values.");
         if (!hitSoundName.empty())
         {
             const auto *soundBuffer = ResourceSystem::getInstance()->getSound(hitSoundName);
@@ -70,26 +78,36 @@ namespace CustomEngine
             return;
         }
 
+        cooldownTimer = std::max(0.f, cooldownTimer - deltaTime);
         if (!overlapsPlayer())
         {
-            attackTimer = 0.5f;
+            contactTimer = firstAttackDelay;
+            attackedDuringContact = false;
             return;
         }
 
-        if (attackTimer > 0.f)
-        {
-            attackTimer -= deltaTime;
-            if (attackTimer > 0.f)
-                return;
-        }
+        contactTimer = std::max(0.f, contactTimer - deltaTime);
+        if (contactTimer > 0.f || cooldownTimer > 0.f || (!enemyAttackInterval && attackedDuringContact))
+            return;
 
-        auto player = GameWorld::getInstance()->getPlayer();
-        if (player != nullptr && attack != nullptr)
+        auto world = GameWorld::getInstance();
+        auto player = world->getPlayer();
+        if (player == nullptr || attack == nullptr || !player->getComponent<HealthArmorComponent>())
+            return;
+
+        attack->attack(player);
+        attackedDuringContact = true;
+        cooldownTimer = enemyAttackInterval.value_or(0.f);
+        if (dieAfterAttack)
         {
-            attack->attack(player);
-            playHitSound();
-            attackTimer = enemyAttackInterval;
+            if (hasHitSound && hitSound.getBuffer())
+                world->playOneShot(*hitSound.getBuffer(), hitSound.getVolume());
+            if (ownHealth)
+                ownHealth->kill();
+            world->destroyGameObject(ptrGameObject);
         }
+        else
+            playHitSound();
     }
 
     bool MeleeAttackComponent::overlapsPlayer() const

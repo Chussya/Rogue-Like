@@ -1,6 +1,7 @@
 #include "pch.h"
 
 #include "GameWorld.h"
+#include <algorithm>
 
 #include "DeathScreenComponent.h"
 #include "Settings.h"
@@ -42,8 +43,19 @@ namespace CustomEngine
         return &world;
     }
 
+    void GameWorld::playOneShot(const sf::SoundBuffer &buffer, float volume)
+    {
+        auto sound = std::make_unique<sf::Sound>(buffer);
+        sound->setVolume(volume);
+        sound->play();
+        oneShotSounds.push_back(std::move(sound));
+    }
+
     void GameWorld::update(float deltaTime)
     {
+        oneShotSounds.erase(std::remove_if(oneShotSounds.begin(), oneShotSounds.end(),
+                                           [](const auto &sound) { return sound->getStatus() == sf::Sound::Stopped; }),
+                            oneShotSounds.end());
         for (int i = 0; i < gameObjects.size(); i++)
         {
             gameObjects[i]->update(deltaTime);
@@ -108,6 +120,7 @@ namespace CustomEngine
 
     void GameWorld::clear()
     {
+        oneShotSounds.clear();
         for (int i = static_cast<int>(gameObjects.size()) - 1; i >= 0; i--)
         {
             if (gameObjects[i] == nullptr)

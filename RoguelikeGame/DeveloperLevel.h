@@ -20,7 +20,6 @@ namespace RoguelikeGame
       private:
         std::shared_ptr<CustomMusic> music;
         std::shared_ptr<Player> player;
-        std::shared_ptr<Enemy> enemy;
         std::shared_ptr<MazeNavigation> navigation;
         std::vector<std::unique_ptr<Floor>> floors;
         std::vector<std::unique_ptr<Wall>> walls;

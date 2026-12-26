@@ -7,6 +7,7 @@
 #include <MeleeAttackComponent.h>
 #include <MovementComponent.h>
 #include <ResourceSystem.h>
+#include <RigidbodyComponent.h>
 #include <Settings.h>
 #include <SpriteColliderComponent.h>
 #include <SpriteDirectionComponent.h>
@@ -14,16 +15,8 @@
 namespace RoguelikeGame
 {
     Player::Player(const CustomEngine::Vector2Df &position)
+        : Character(position, CustomEngine::SETTINGS.PLAYER_ID, "txtr_player", 64, 100.f)
     {
-        ptrGameObject = CustomEngine::GameWorld::getInstance()->createGameObject(CustomEngine::SETTINGS.PLAYER_ID);
-
-        auto transform = ptrGameObject->getComponent<CustomEngine::TransformComponent>();
-        transform->setWorldPosition(position);
-
-        auto renderer = ptrGameObject->addComponent<CustomEngine::SpriteRendererComponent>();
-        renderer->setTexture(*CustomEngine::ResourceSystem::getInstance()->getTextureShared("txtr_player"));
-        renderer->setPixelSize(64, 64);
-
         auto camera = ptrGameObject->addComponent<CustomEngine::CameraComponent>();
         camera->setWindow(&CustomEngine::RenderSystem::getInstance()->getMainWindow());
         camera->setBaseResolution(1280, 720);
@@ -40,8 +33,7 @@ namespace RoguelikeGame
 
         auto collider = ptrGameObject->addComponent<CustomEngine::SpriteColliderComponent>();
 
-        auto healthComponent = ptrGameObject->addComponent<CustomEngine::HealthArmorComponent>(100.f, 0.f);
-        ptrGameObject->addComponent<CustomEngine::HealthDisplayComponent>(healthComponent, renderer);
+        auto healthComponent = ptrGameObject->getComponent<CustomEngine::HealthArmorComponent>();
 
         ptrGameObject->addComponent<CustomEngine::DeathScreenComponent>(healthComponent, "s_dead");
 
@@ -50,8 +42,4 @@ namespace RoguelikeGame
             CustomEngine::MeleeAttackComponent::EMode::PlayerInput, attackComponent, "s_swordHit");
     }
 
-    CustomEngine::GameObject *Player::getGameObject()
-    {
-        return ptrGameObject;
-    }
 } // namespace RoguelikeGame

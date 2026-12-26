@@ -1,5 +1,7 @@
 #include "DeveloperLevel.h"
+#include "Creeper.h"
 #include "EnemySpawner.h"
+#include "Guardian.h"
 #include "MazeGenerator.h"
 
 #include "ResourceSystem.h"
@@ -73,14 +75,17 @@ namespace RoguelikeGame
         floors.clear();
         walls.clear();
         player.reset();
-        enemy.reset();
         music.reset();
         navigation.reset();
     }
 
     void DeveloperLevel::createSpawner()
     {
-        auto enemySpawner = std::make_shared<EnemySpawner>();
-        enemySpawner->spawn(this);
+        EnemySpawner spawner;
+        auto guardian = Guardian::defaultSettings();
+        auto creeper = Creeper::defaultSettings();
+        creeper.hitSound = "s_explosion";
+        const SpawnSettings settings{{{EnemyType::Guardian, 3, guardian}, {EnemyType::Creeper, 2, creeper}}, 256.f};
+        spawner.spawn(this, settings);
     }
 } // namespace RoguelikeGame

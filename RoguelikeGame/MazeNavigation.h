@@ -11,6 +11,7 @@ namespace RoguelikeGame
       public:
         explicit MazeNavigation(const MazeGenerator &maze);
         CustomEngine::Vector2Df getWaypoint(CustomEngine::Vector2Df position, CustomEngine::Vector2Df target);
+        bool isWalkable(CustomEngine::Vector2Df position) const { return indexAt(position) >= 0; }
 
       private:
         int width;

@@ -55,6 +55,12 @@ namespace CustomEngine
             return hurtTimer > 0.f;
         }
 
+        void kill()
+        {
+            currentHP = 0.f;
+            lifeState = LifeState::Dead;
+        }
+
         void doDamage(float damage);
         void heal(float amount);
         void addArmor(float amount);

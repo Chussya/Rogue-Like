@@ -1,5 +1,8 @@
 #pragma once
 
+#include <SFML/Audio.hpp>
+#include <memory>
+
 #include "GameObject.h"
 #include "PhysicsSystem.h"
 
@@ -14,6 +17,7 @@ namespace CustomEngine
 
         std::vector<GameObject *> gameObjects = {};
         std::vector<GameObject *> markedToDestroyGameObjects = {};
+        std::vector<std::unique_ptr<sf::Sound>> oneShotSounds;
 
         GameWorld()
         {
@@ -39,6 +43,7 @@ namespace CustomEngine
         GameObject *createGameObject(std::string name);
         void destroyGameObject(GameObject *gameObject);
         void clear();
+        void playOneShot(const sf::SoundBuffer &buffer, float volume);
 
         void print() const;
 

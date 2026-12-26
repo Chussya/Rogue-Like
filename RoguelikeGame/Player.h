@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Character.h"
 #include "CameraComponent.h"
 #include "GameObject.h"
 #include "GameWorld.h"
@@ -9,13 +10,9 @@
 
 namespace RoguelikeGame
 {
-    class Player
+    class Player : public Character
     {
-      private:
-        CustomEngine::GameObject *ptrGameObject;
-
       public:
         Player(const CustomEngine::Vector2Df &position);
-        CustomEngine::GameObject *getGameObject();
     };
 } // namespace RoguelikeGame
