@@ -2,20 +2,20 @@
 
 namespace CustomEngine
 {
-	class GameObject;
+    class GameObject;
 
-	class Component
-	{
-	protected:
-		GameObject* ptrGameObject;
+    class Component
+    {
+      protected:
+        GameObject *ptrGameObject;
 
-	public:
-		Component(GameObject* ptrGameObject);
-		virtual ~Component();
+      public:
+        Component(GameObject *ptrGameObject);
+        virtual ~Component();
 
-		GameObject* getGameObject();
+        GameObject *getGameObject();
 
-		virtual void update(float deltaTime) = 0;
-		virtual void render() = 0;
-	};
-}
+        virtual void update(float deltaTime) = 0;
+        virtual void render() = 0;
+    };
+} // namespace CustomEngine

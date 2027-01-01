@@ -6,16 +6,16 @@
 
 namespace CustomEngine
 {
-	class SpriteDirectionComponent : public Component
-	{
-	private:
-		InputComponent* input;
-		SpriteRendererComponent* spriteRenderer;
+    class SpriteDirectionComponent : public Component
+    {
+      private:
+        InputComponent *input;
+        SpriteRendererComponent *spriteRenderer;
 
-	public:
-		SpriteDirectionComponent(GameObject* ptrGameObject);
+      public:
+        SpriteDirectionComponent(GameObject *ptrGameObject);
 
-		void update(float deltaTime) override;
-		void render() override;
-	};
-}
+        void update(float deltaTime) override;
+        void render() override;
+    };
+} // namespace CustomEngine

@@ -1,46 +1,47 @@
 #include "Enemy.h"
+#include "MazeNavigation.h"
 
-#include "ResourceSystem.h"
-#include "FollowComponent.h"
-#include "MovementComponent.h"
-#include "HealthArmorComponent.h"
 #include "AttackComponent.h"
+#include "ExplosionComponent.h"
+#include "FollowComponent.h"
+#include "HealthArmorComponent.h"
+#include "MovementComponent.h"
+#include "ResourceSystem.h"
+#include "RigidbodyComponent.h"
 #include "SpriteColliderComponent.h"
 #include "SpriteDirectionComponent.h"
-#include <MeleeAttackComponent.h>
 #include <HealthDisplayComponent.h>
+#include <MeleeAttackComponent.h>
 
 namespace RoguelikeGame
 {
-	Enemy::Enemy(const CustomEngine::Vector2Df& position)
-	{
-		ptrGameObject = CustomEngine::GameWorld::getInstance()->createGameObject("Nito");
-		auto transform = ptrGameObject->getComponent<CustomEngine::TransformComponent>();
-		transform->setWorldPosition(position);
+    Enemy::Enemy(const CustomEngine::Vector2Df &position, std::shared_ptr<MazeNavigation> navigation,
+                 const EnemySettings &settings)
+        : Character(position, settings.name, settings.texture, settings.size, settings.health)
+    {
+        auto follower = ptrGameObject->addComponent<CustomEngine::FollowComponent>();
+        follower->setHeroAsTarget();
+        if (navigation)
+            follower->setWaypointProvider(
+                [navigation](CustomEngine::Vector2Df position, CustomEngine::Vector2Df target) {
+                    return navigation->getWaypoint(position, target);
+                });
+        follower->setSpeed(settings.speed);
 
-		auto renderer = ptrGameObject->addComponent<CustomEngine::SpriteRendererComponent>();
-		renderer->setTexture(*CustomEngine::ResourceSystem::getInstance()->getTextureShared("txtr_enemy"));
-		renderer->setPixelSize(128, 128);
+        auto rigidbody = ptrGameObject->addComponent<CustomEngine::RigidbodyComponent>();
+        rigidbody->setKinematic(false);
 
-		auto follower = ptrGameObject->addComponent<CustomEngine::FollowComponent>();
-		follower->setHeroAsTarget();
-		follower->setSpeed(100.f);
+        auto collider = ptrGameObject->addComponent<CustomEngine::SpriteColliderComponent>();
 
-		auto rigidbody = ptrGameObject->addComponent<CustomEngine::RigidbodyComponent>();
-		rigidbody->setKinematic(false);
+        auto attackComponent = ptrGameObject->addComponent<CustomEngine::AttackComponent>(settings.damage);
+        if (settings.explosionRadius)
+            ptrGameObject->addComponent<CustomEngine::ExplosionComponent>(attackComponent, settings.firstAttackDelay,
+                                                                          *settings.explosionRadius, settings.hitSound,
+                                                                          settings.soundVolume);
+        else
+            ptrGameObject->addComponent<CustomEngine::MeleeAttackComponent>(
+                CustomEngine::MeleeAttackComponent::EMode::EnemyContact, attackComponent, settings.hitSound,
+                settings.soundVolume, settings.firstAttackDelay, settings.attackInterval, settings.dieAfterAttack);
+    }
 
-		auto collider = ptrGameObject->addComponent<CustomEngine::SpriteColliderComponent>();
-
-		auto healthComponent = ptrGameObject->addComponent<CustomEngine::HealthArmorComponent>(10.f, 0.f);
-		ptrGameObject->addComponent<CustomEngine::HealthDisplayComponent>(healthComponent, renderer);
-
-		auto attackComponent = ptrGameObject->addComponent<CustomEngine::AttackComponent>(50.f);
-		ptrGameObject->addComponent<CustomEngine::MeleeAttackComponent>(CustomEngine::MeleeAttackComponent::EMode::EnemyContact, attackComponent, "s_swordHit_2");
-	}
-
-	CustomEngine::GameObject* Enemy::getGameObject()
-	{
-		return ptrGameObject;
-	}
-
-}
+} // namespace RoguelikeGame

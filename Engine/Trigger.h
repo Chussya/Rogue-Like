@@ -2,15 +2,15 @@
 
 namespace CustomEngine
 {
-	class ColliderComponent;
+    class ColliderComponent;
 
-	struct Trigger
-	{
-	private:
-		ColliderComponent* first;
-		ColliderComponent* second;
+    struct Trigger
+    {
+      private:
+        ColliderComponent *first;
+        ColliderComponent *second;
 
-	public:
-		Trigger(ColliderComponent* newFirst, ColliderComponent* newSecond) : first(newFirst), second(newSecond) {};
-	};
-}
+      public:
+        Trigger(ColliderComponent *newFirst, ColliderComponent *newSecond) : first(newFirst), second(newSecond) {};
+    };
+} // namespace CustomEngine

@@ -8,18 +8,18 @@
 
 namespace CustomEngine
 {
-	class HealthDisplayComponent : public Component
-	{
-	private:
-		sf::Font font;
-		sf::Text text;
-		HealthArmorComponent* health;
-		SpriteRendererComponent* renderer;
+    class HealthDisplayComponent : public Component
+    {
+      private:
+        sf::Font font;
+        sf::Text text;
+        HealthArmorComponent *health;
+        SpriteRendererComponent *renderer;
 
-	public:
-		HealthDisplayComponent(GameObject* gameObject, HealthArmorComponent* healthComponent,
-			SpriteRendererComponent* spriteRenderer);
-		void update(float deltaTime) override;
-		void render() override;
-	};
-}
+      public:
+        HealthDisplayComponent(GameObject *gameObject, HealthArmorComponent *healthComponent,
+                               SpriteRendererComponent *spriteRenderer);
+        void update(float deltaTime) override;
+        void render() override;
+    };
+} // namespace CustomEngine
